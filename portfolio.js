@@ -123,9 +123,136 @@ function showList(key) {
   dialogue([global ? guia.buscar : catalogo[key][1], guia.lista]);
 }
 
+// El visor empieza con la imagen completa. El modo 1:1 permite recorrer archivos grandes.
+const viewer = $("#viewer");
+const original = $(".full-photo img");
+const zoom = $("#zoom");
+
+function setZoom(enabled) {
+  viewer.classList.toggle("original", enabled);
+  zoom.setAttribute("aria-pressed", String(enabled));
+  zoom.textContent = enabled ? "Ajustar foto" : "Tamaño original";
+  const frame = $(".full-photo");
+  frame.scrollLeft = enabled ? (frame.scrollWidth - frame.clientWidth) / 2 : 0;
+  frame.scrollTop = enabled ? (frame.scrollHeight - frame.clientHeight) / 2 : 0;
+}
+
+function showPhoto(img) {
+  original.src = img.src;
+  original.alt = img.alt;
+  $("#dimensions").textContent = img.naturalWidth + " × " + img.naturalHeight + " px";
+  setZoom(false);
+  viewer.showModal();
+  $("#viewer .close").focus({ preventScroll: true });
+}
+
+zoom.onclick = () => setZoom(!viewer.classList.contains("original"));
+original.onclick = zoom.onclick;
+$("#viewer .close").onclick = () => viewer.close();
+viewer.onclick = event => {
+  if (event.target === viewer || event.target === $(".full-photo")) viewer.close();
+};
+
+const travelSlots = 5;
+let projectFolder;
+
+// Solo en la copia local. La carpeta y las fotos se eligen en el navegador.
+async function writeFile(handle, data) {
+  const stream = await handle.createWritable();
+  try {
+    await stream.write(data);
+    await stream.close();
+  } catch (error) {
+    await stream.abort().catch(() => {});
+    throw error;
+  }
+}
+
+async function saveTripPhotos(slug, files, additions) {
+  projectFolder ??= await window.showDirectoryPicker({ mode: "readwrite" });
+  const folderName = decodeURIComponent(location.pathname.split("/").at(-2));
+  if (projectFolder.name !== folderName) throw new Error("wrong-folder");
+  const images = await projectFolder.getDirectoryHandle("imagenes");
+  const handle = await projectFolder.getFileHandle("catalogo-pixel.js");
+  const catalogFile = await handle.getFile();
+  const source = await catalogFile.text();
+  const block = /^const fotosViajes = (\{[\s\S]*?^\});/m.exec(source);
+  const albums = block && JSON.parse(block[1]);
+  if (!albums || JSON.stringify(albums[slug]) !== JSON.stringify(files)) {
+    throw new Error("album-changed");
+  }
+
+  // Se copian los originales sin recortarlos y con nombres independientes.
+  const entries = [];
+  for (const file of additions) {
+    const extension = file.type.split("/")[1];
+    const name = slug + "-" + crypto.randomUUID() + "." + extension;
+    await writeFile(await images.getFileHandle(name, { create: true }), file);
+    entries.push(name);
+  }
+  albums[slug].push(...entries);
+  const newline = source.includes("\r\n") ? "\r\n" : "\n";
+  const json = JSON.stringify(albums, null, 2).replaceAll("\n", newline);
+  if ((await handle.getFile()).lastModified !== catalogFile.lastModified) throw new Error("album-changed");
+  await writeFile(handle, source.replace(block[1], () => json));
+  files.push(...entries);
+}
+
+function prepareUpload(files, onSaved) {
+  const upload = $(".upload");
+  const input = $(".upload input");
+  const button = $(".add-photos");
+  const message = $(".upload p");
+  const slug = Object.keys(fotosViajes).find(id => fotosViajes[id] === files);
+  if (!slug || location.protocol !== "file:" || files.length >= travelSlots) return;
+  upload.hidden = false;
+  if (!window.showDirectoryPicker) {
+    button.hidden = true;
+    message.textContent = "Para añadir fotos, abre este archivo en Chrome o Edge, o edita catalogo-pixel.js.";
+    return;
+  }
+
+  let selected = [];
+  input.onchange = () => {
+    const batch = Array.from(input.files);
+    const available = travelSlots - files.length;
+    if (!batch.length) return;
+    if (batch.length > available || batch.some(file => !/^image\/(jpeg|png|webp|avif)$/.test(file.type))) {
+      message.textContent = "Selecciona hasta " + available + " archivos JPG, PNG, WebP o AVIF.";
+      input.value = "";
+      return;
+    }
+    selected = batch;
+    button.textContent = "Guardar en portfolio (" + batch.length + ")";
+    message.textContent = "Elige la carpeta del sitio para copiar las fotos a imagenes/ y actualizar catalogo-pixel.js.";
+  };
+  button.onclick = async () => {
+    if (!selected.length) return input.click();
+    button.disabled = true;
+    const first = files.length;
+    try {
+      await saveTripPhotos(slug, files, selected);
+      if (!upload.isConnected) return;
+      onSaved(first);
+      button.hidden = files.length >= travelSlots;
+      message.textContent = "Fotos guardadas en el proyecto local.";
+    } catch (error) {
+      projectFolder = null;
+      message.textContent = error.name === "AbortError" ? "Selección cancelada."
+        : error.message === "album-changed" ? "El catálogo cambió. Recarga la página antes de añadir fotos."
+        : "No se pudo guardar. Selecciona la carpeta que contiene index.html y permite la escritura.";
+    } finally {
+      input.value = "";
+      selected = [];
+      button.disabled = false;
+      button.textContent = "Añadir fotos";
+    }
+  };
+}
+
 function showGallery(key, number, media, title, position) {
   const files = Array.isArray(media) ? media : media ? [media] : [];
-  const length = Math.max(3, files.length);
+  const length = Math.max(key === "viajes" ? travelSlots : 3, files.length);
   const slot = $(".image-slot");
   const gallery = $(".gallery");
   gallery.classList.toggle("has-photos", files.length > 0);
@@ -133,7 +260,6 @@ function showGallery(key, number, media, title, position) {
 
   function draw() {
     const file = files[page];
-    gallery.classList.remove("expanded");
     slot.replaceChildren();
     $(".controls span").textContent = (page + 1) + " / " + length;
     if (!file) {
@@ -148,9 +274,10 @@ function showGallery(key, number, media, title, position) {
     button.className = "photo";
     button.type = "button";
     button.title = "Ampliar foto";
-    button.setAttribute("aria-pressed", "false");
+    button.setAttribute("aria-haspopup", "dialog");
     const img = new Image();
-    img.alt = file.alt || title;
+    img.alt = file.alt || title + " · Foto " + (page + 1);
+    if (file.position) img.style.objectPosition = file.position;
     img.onerror = () => {
       if (slot.contains(img)) slot.replaceChildren(textElement("p", "No se pudo cargar esta foto."));
     };
@@ -158,11 +285,7 @@ function showGallery(key, number, media, title, position) {
     button.setAttribute("aria-label", "Ampliar foto. " + img.alt);
     button.append(img);
     button.onclick = () => {
-      const expanded = gallery.classList.toggle("expanded");
-      button.setAttribute("aria-pressed", String(expanded));
-      button.title = expanded ? "Reducir foto" : "Ampliar foto";
-      button.setAttribute("aria-label", button.title + ". " + img.alt);
-      button.scrollIntoView({ block: "nearest" });
+      if (img.naturalWidth) showPhoto(img);
     };
     slot.append(button);
   }
@@ -175,6 +298,12 @@ function showGallery(key, number, media, title, position) {
     draw();
     chime([659]);
   };
+  if (key === "viajes") {
+    prepareUpload(files, first => {
+      gallery.classList.add("has-photos");
+      changePhoto(first - page);
+    });
+  }
   $(".controls button:first-child").onclick = () => changePhoto(-1);
   $(".controls button:last-child").onclick = () => changePhoto(1);
   draw();
@@ -216,6 +345,14 @@ function showEntry(key, number, position) {
 }
 
 function readRoute() {
+  if (viewer.open) viewer.close();
+  // Enlaces anteriores a la separación de España en proyectos y viajes.
+  const legacy = /^#espana(?:\/([123])(?:\/([1-9]\d*))?)?$/.exec(location.hash);
+  if (legacy) {
+    const paths = ["viajes", "proyectos/23", "proyectos/24", "viajes/7"];
+    const photo = legacy[2] ? "/" + legacy[2] : "";
+    history.replaceState(history.state, "", "#" + paths[legacy[1] || 0] + photo);
+  }
   const route = /^#([a-z-]+)(?:\/([1-9]\d*)(?:\/([1-9]\d*))?)?$/.exec(location.hash);
   const key = route?.[1];
   const number = Number(route?.[2]);
@@ -248,10 +385,9 @@ panel.onclick = event => {
   if (event.target === panel) location.hash = "mapa";
 };
 document.addEventListener("keydown", event => {
-  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (viewer.open || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key === "Escape" && !panel.hidden) {
-    if ($(".expanded .photo")) $(".expanded .photo").click();
-    else if (event.target.type === "search" && event.target.value) return;
+    if (event.target.type === "search" && event.target.value) return;
     else if ($(".back")) $(".back").click();
     else location.hash = "mapa";
   }

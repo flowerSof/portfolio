@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#34213f">
   <title>Sofia Sharon Flores García · Portafolio</title>
   <meta name="description"
-    content="Recorre Áncash con un Capuchino y descubre los proyectos, logros, eventos, voluntariados y la pasantía en España de Sofia Sharon Flores García.">
-  <link rel="icon" href="imagenes/gato-pixel.png">
+    content="Recorre Áncash con Capuchino y descubre los proyectos, logros, eventos, voluntariados y viajes de Sofia Sharon Flores García.">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="imagenes/flor.svg">
   <link rel="stylesheet" href="estilos.css">
   <script defer src="catalogo-pixel.js"></script>
   <script defer src="portfolio.js"></script>
@@ -17,17 +17,6 @@
 <body>
   <!-- Iconos compartidos por los marcadores y sus paneles. -->
   <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-    <symbol id="flor" viewBox="0 0 20 20">
-      <path fill="#261832" d="M7 0h6v1h1v3h3v1h2v5h-1v1h-3v3h4v3h-2v2h-5v1H8v-1H3v-2H1v-3h4v-3H2v-1H1V5h2V4h3V1h1z" />
-      <path fill="#509d69" d="M9 12h2v5h2v-2h3v-1h2v2h-2v2h-4v1H8v-1H4v-2H2v-2h4v1h1v1h2z" />
-      <path fill="#b5e876" d="M2 14h4v1h1v1H4v-1H2zm11 2h2v-1h3v1h-2v1h-3z" />
-      <path fill="#bc435f" d="M7 2h6v3h4v1h1v4h-4v1h1v3h-1v1h-3v-1H9v1H6v-1H5v-3h1v-1H2V6h1V5h4z" />
-      <path fill="#ff839a" d="M7 1h6v4h4v1h1v3h-5v1h1v3h-3v-1H9v1H6v-3h1V9H2V6h1V5h4z" />
-      <path fill="#ffd0bf" d="M8 1h4v1H9v2H8zM3 6h3v1H4v1H3zm11-1h2v1h-2z" />
-      <path fill="#903549" d="M8 5h4v1h1v4h-1v1H8v-1H7V6h1z" />
-      <path fill="#ffb637" d="M8 6h4v4H8z" />
-      <path fill="#fff491" d="M8 6h3v2H8z" />
-    </symbol>
     <symbol id="ico-proyectos" viewBox="0 0 16 16">
       <path fill="#392038" d="M5 1h6v1h1v2h3v1h1v9h-1v1H1v-1H0V5h1V4h3V2h1zm1 3h4V3H6z" fill-rule="evenodd" />
       <path fill="#ac5531" d="M1 5h14v9H1z" />
@@ -61,7 +50,7 @@
       <path fill="#ff586b" d="M2 3h4v1h1v1h2V4h1V3h3v1h1v3h-2v2h-2v2H6v-1H4V8H2V7H1V4h1z" />
       <path fill="#ffddc5" d="M3 4h2v1H3v2H2V5h1z" />
     </symbol>
-    <symbol id="ico-espana" viewBox="0 0 16 16">
+    <symbol id="ico-viajes" viewBox="0 0 16 16">
       <path fill="#322443"
         d="M13 0h3v3h-1v1h-1v1h-1v7h-1v1h-2v-2H9V9H8V8H7v1H6v1H5v4H4v1H2v-2H0v-2h1v-1h3V9h1V8h1V7H5V6H3V5H1V3h1V2h8V1h2V0z" />
       <path fill="#6096d1"
@@ -93,9 +82,7 @@
   <main class="game">
     <header class="hud">
       <a class="brand" href="#mapa" aria-label="Sofia Flores, volver al mapa">
-        <svg aria-hidden="true">
-          <use href="#flor" />
-        </svg>
+        <img src="imagenes/flor.svg" alt="" width="46" height="46">
         <div>
           <h1>Sofia Flores</h1>
           <p>Product Owner · UX/UI · Full-stack</p>
@@ -119,7 +106,7 @@
     </header>
 
     <div class="scene">
-      <img class="world" src="imagenes/mapa-pixel.png"
+      <img class="world" width="1672" height="941" src="imagenes/mapa-pixel.png"
         alt="Mapa pixelado de Áncash entre montañas nevadas, con un río y caminos que unen seis destinos."
         fetchpriority="high">
       <nav class="map" aria-label="Destinos de Áncash">
@@ -135,9 +122,9 @@
         <a class="pin" href="#voluntariado"><svg aria-hidden="true">
             <use href="#ico-voluntariado" />
           </svg>Voluntariados</a>
-        <a class="pin" href="#espana"><svg aria-hidden="true">
-            <use href="#ico-espana" />
-          </svg>Pasantía en España</a>
+        <a class="pin" href="#viajes"><svg aria-hidden="true">
+            <use href="#ico-viajes" />
+          </svg>Viajes</a>
         <a class="pin" href="#sobre-mi"><svg aria-hidden="true">
             <use href="#ico-sobre-mi" />
           </svg>Sobre mí</a>
@@ -172,6 +159,17 @@
     </section>
     <noscript>Activa JavaScript para explorar las fichas y sus galerías.</noscript>
   </main>
+
+  <dialog id="viewer" aria-label="Fotografía ampliada">
+    <div class="viewer-bar">
+      <span id="dimensions"></span>
+      <button type="button" id="zoom" aria-pressed="false">Tamaño original</button>
+      <button type="button" class="close" aria-label="Cerrar foto">×</button>
+    </div>
+    <div class="full-photo" tabindex="0">
+      <img alt="">
+    </div>
+  </dialog>
 
   <template id="list-template">
     <div class="tools">
@@ -209,6 +207,11 @@
             <button type="button" aria-label="Imagen siguiente"><svg aria-hidden="true">
                 <use href="#flecha" />
               </svg></button>
+          </div>
+          <div class="upload" hidden>
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden>
+            <button type="button" class="add-photos">Añadir fotos</button>
+            <p role="status"></p>
           </div>
         </section>
       </div>

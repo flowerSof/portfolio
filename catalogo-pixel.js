@@ -21,6 +21,18 @@ const perfiles = [
   ["GitHub", "https://github.com/flowerSof"]
 ];
 
+// Álbumes de Viajes. La herramienta local actualiza solo el álbum elegido.
+// Usa comillas dobles y conserva los nombres de las siete claves.
+const fotosViajes = {
+  "arequipa": [],
+  "cusco": [],
+  "ancash": [],
+  "trujillo": [],
+  "madrid": [],
+  "valencia": [],
+  "toledo": []
+};
+
 const catalogo = {
   proyectos: ["Proyectos", "¡Llegamos al taller! Elige una ficha para conocer qué problema resolvió Sofia y ver su galería.", [
     ["Manguito", "Diseño de producto · En exploración", "Propuesta de app y widgets con alertas de calor y riego para agricultores de mango. Usa como referencia datos de la estación SEDIR.", [], "¿Cuándo regar los mangos? Manguito explora cómo avisar a tiempo si hace mucho calor."],
@@ -44,15 +56,17 @@ const catalogo = {
     ["Centro de datos para la UNS", "Diseño académico", "Evaluación de posibles emplazamientos con una matriz multicriterio.", [], "¿Dónde construir un centro de datos? Hay varios criterios que poner en la balanza."],
     ["Café Andino S.A.C.", "Análisis académico", "Análisis de la cadena de valor de Porter aplicado a la empresa.", [], "¡Huele a café! Aquí Sofia exploró la cadena de valor de una empresa."],
     ["Web de PERUMEC", "UX/UI · Mockups", "Diseños de ponencias, talleres, concursos y un buscador de embajadores.", [], "¿Buscas a un embajador de PERUMEC? Ese buscador forma parte del diseño de Sofia."],
-    ["Donde florecen las ideas", "Desarrollo web · Portafolio personal", "Blog desarrollado en HTML, CSS y JavaScript y desplegado en Vercel. El portafolio en curso presenta un mapa de secciones y un Capuchino.", [], "De un blog a este mapa. ¡Ahora me toca a mí acompañarte por el portafolio!"]
+    ["Donde florecen las ideas", "Desarrollo web · Portafolio personal", "Blog desarrollado en HTML, CSS y JavaScript y desplegado en Vercel. El portafolio en curso presenta un mapa de secciones y un Capuchino.", [], "De un blog a este mapa. ¡Ahora me toca a mí acompañarte por el portafolio!"],
+    ["Investigación en la UC3M", "GIAA · Colmenarejo · Octubre–noviembre de 2026", "Estancia de 30 días con el Dr. José Manuel Molina López. Analizó 11 234 mediciones, comparó 65 configuraciones y evaluó seis modelos con datos externos. Entregó un protocolo, un atlas cromático y dos propuestas de paleta.", [{ "file": "madrid-uc3m.jpg", "alt": "Sofia frente a la entrada del campus de Colmenarejo de la Universidad Carlos III de Madrid." }], "¡Llegamos a Colmenarejo! Mira la entrada al campus donde Sofia investigó durante 30 días."],
+    ["Representación de Emprende UNS", "Universidad Carlos III de Madrid", "Representó a Emprende UNS ante la Dirección de Emprendimiento de la UC3M.", [], "¿Qué conecta a la UNS y a la UC3M? En este caso, el emprendimiento universitario."]
   ]],
   logros: ["Logros", "Este mirador reúne premios y reconocimientos. Cada ficha tiene su espacio para fotos, diplomas o constancias.", [
-    ["Primer puesto en Ingeniería de Sistemas", "Reconocimiento académico · UNS · Junio de 2026", "Primer lugar en rendimiento académico de la promoción, reconocido durante la Semana de Ingeniería.", [{ "file": "primer-puesto.jpg", "alt": "Entrega del reconocimiento en el auditorio de la UNS durante la Semana de Ingeniería de 2026." }], "¡Primer puesto de la promoción! En la foto puedes ver el reconocimiento durante la Semana de Ingeniería."],
+    ["Primer puesto en Ingeniería de Sistemas", "Reconocimiento académico · UNS · Junio de 2026", "Primer lugar en rendimiento académico de la promoción, reconocido durante la Semana de Ingeniería.", [{ "file": "primer-puesto.jpg", "position": "50% 63%", "alt": "Entrega del reconocimiento en el auditorio de la UNS durante la Semana de Ingeniería de 2026." }], "¡Primer puesto de la promoción! En la foto puedes ver el reconocimiento durante la Semana de Ingeniería."],
     ["3.er lugar · Hackathon PERUMEC", "KUNTUR · Cusco · Agosto de 2026", "Reconocimiento obtenido en equipo con Cristina Solangel Tarazona Silva y Jhoser Simeon Acero.", [], "¡Tercer lugar en Cusco! El proyecto KUNTUR también te espera en el taller."],
     ["2.º lugar · ISC 2024", "SIGNIFY", "Segundo lugar con el proyecto de reconocimiento de lengua de señas mediante visión por computador.", [], "¡Segundo lugar para SIGNIFY! Puedes conocer el proyecto en el taller del mapa."],
     ["Finalista · Innovation Challenge", "Conduce+ · Arequipa · Junio de 2026", "Clasificación a la final con la propuesta de conducción segura para el reto de la AAP.", [], "Conduce+ llegó a la final en Arequipa. ¡En Proyectos te cuento en qué consistió el reto!"],
     ["Ganadora de Incuba UNS", "Emprendimiento · 2025", "Reconocimiento de Incuba UNS. Se puede añadir aquí el proyecto y la constancia.", [], "¡Un logro en Incuba UNS! Quedan por añadir los detalles del proyecto y su constancia."],
-    ["Subvención de movilidad académica", "UNS · 2026", "Subvención de S/ 17 000 para realizar la pasantía de investigación de 30 días en la UC3M.", [], "Esta subvención ayudó a Sofia a investigar en Madrid. ¡Visita la estación para saber más!"]
+    ["Subvención de movilidad académica", "UNS · 2026", "Subvención de S/ 17 000 para realizar la pasantía de investigación de 30 días en la UC3M.", [], "Esta subvención ayudó a Sofia a investigar en Madrid. ¡Visita Proyectos para conocer su investigación en la UC3M!"]
   ]],
   eventos: ["Eventos", "¡Llegamos a la plaza! Aquí puedes abrir un evento y recorrer sus fotos cuando la galería esté lista.", [
     ["Ceremonia de egreso · Promoción 2022", "UNS · 15 de enero de 2027 · Programada", "Representante de la promoción en la coordinación del auditorio y los ensayos.", [], "Apunta la fecha en el calendario. La ceremonia está programada para enero de 2027."],
@@ -60,7 +74,7 @@ const catalogo = {
     ["AI Applicator Sprint", "Bootcamp virtual · Octubre de 2026", "Participación en la organización del bootcamp.", [], "¡Un bootcamp desde casa! Sofia ayudó a organizar este encuentro virtual."],
     ["Reapertura del Auditorio EPISI", "UNS · 9 de octubre de 2026", "Organizadora y maestra de ceremonias de la reapertura y el seminario.", [], "¡Se abren las puertas del auditorio! Esta vez, Sofia también estuvo al micrófono."],
     ["Despega Norte 2026", "UNS · 26 de septiembre de 2026", "Organizó el encuentro para conectar a estudiantes universitarios con empresas.", [], "En este encuentro, Sofia ayudó a reunir a estudiantes y empresas."],
-    ["PERUMEC 2026", "Cusco · 1 al 8 de agosto de 2026", "Embajadora de la UNS. Participó en el hackathon con KUNTUR y organizó la sesión informativa oficial del 20 de mayo junto con Sofia Benites Capurro.", [{ "file": "perumec.jpg", "alt": "Sofia con su credencial ante el cartel de PERUMEC en Cusco." }], "¡Bienvenida a Cusco, delegación de la UNS! Aquí puedes ver una foto de Sofia en PERUMEC."],
+    ["PERUMEC 2026", "Cusco · 1 al 8 de agosto de 2026", "Embajadora de la UNS. Participó en el hackathon con KUNTUR y organizó la sesión informativa oficial del 20 de mayo junto con Sofia Benites Capurro.", [{ "file": "perumec.jpg", "position": "50% 32%", "alt": "Sofia con su credencial ante el cartel de PERUMEC en Cusco." }], "¡Bienvenida a Cusco, delegación de la UNS! Aquí puedes ver una foto de Sofia en PERUMEC."],
     ["Summit TIC Norte · 4.ª edición", "UPAO · 15 al 18 de julio de 2026", "Asistente al encuentro tecnológico.", [], "Este encuentro tecnológico llevó a Sofia a la cuarta edición de Summit TIC Norte."],
     ["Innovation Challenge 2026", "Arequipa · Junio de 2026", "Participó con Conduce+ en el reto de la Asociación Automotriz del Perú.", [], "¡Parada en Arequipa! Aquí el equipo presentó su propuesta para conducir con seguridad."],
     ["Semana de Ingeniería", "UNS · 11 de junio de 2026", "Asistencia a la jornada en la que se enmarca el reconocimiento académico.", [], "En esta jornada se reconoció el rendimiento de Sofia. Encontrarás la foto en Logros."],
@@ -82,13 +96,17 @@ const catalogo = {
     ["Representación estudiantil", "Consejo de Facultad de Ingeniería · UNS", "Representa a más de 300 estudiantes desde enero de 2026.", [], "Más de 300 estudiantes tienen voz a través de esta representación en el Consejo de Facultad."],
     ["Iniciativa ASME UNS", "Liderazgo estudiantil", "Impulsó la sección estudiantil como Chair y preparó estatuto, padrón, expediente y plan. Reconocimiento interno pendiente.", [], "La iniciativa ya tiene un plan. El reconocimiento interno todavía está pendiente."]
   ]],
-  espana: ["Pasantía en España", "Esta estación lleva a Colmenarejo. Allí Sofia hizo investigación y conectó iniciativas de Perú y España.", [
-    ["Investigación en la UC3M", "GIAA · Colmenarejo · Octubre–noviembre de 2026", "Estancia de 30 días con el Dr. José Manuel Molina López. Analizó 11 234 mediciones, comparó 65 configuraciones y evaluó seis modelos con datos externos. Entregó un protocolo, un atlas cromático y dos propuestas de paleta.", [{ "file": "madrid-uc3m.jpg", "alt": "Sofia frente a la entrada del campus de Colmenarejo de la Universidad Carlos III de Madrid." }], "¡Llegamos a Colmenarejo! Mira la entrada al campus donde Sofia investigó durante 30 días."],
-    ["Representación de Emprende UNS", "Universidad Carlos III de Madrid", "Representó a Emprende UNS ante la Dirección de Emprendimiento de la UC3M.", [], "¿Qué conecta a la UNS y a la UC3M? En este caso, el emprendimiento universitario."],
-    ["Toledo y Valencia", "Bitácora en España · 2026", "Visitas a Toledo el 23 de octubre y a Valencia el 1 de noviembre.", [], "Dos paradas en la bitácora de viaje. Primero Toledo y después Valencia."]
+  viajes: ["Viajes", "¡Próxima parada! Elige un destino para recorrer los álbumes de Perú y España.", [
+    ["Arequipa", "Perú · Junio de 2026", "En Arequipa, Sofia presentó Conduce+ con su equipo en la final del Innovation Challenge.", fotosViajes.arequipa, "¡Llegamos a Arequipa! Aquí se disputó la final del reto de conducción segura."],
+    ["Cusco", "Perú · Agosto de 2026", "Viaje a Cusco para participar en PERUMEC como embajadora de la UNS y competir en el hackathon con KUNTUR.", fotosViajes.cusco, "¡Estamos en Cusco! En Eventos también puedes ver la foto de PERUMEC."],
+    ["Áncash", "Perú", "Áncash es la región que inspira el paisaje de este mapa, desde sus nevados hasta los caminos entre los pueblos.", fotosViajes.ancash, "¿Reconoces esas montañas? ¡Este rincón del álbum inspiró nuestro mapa!"],
+    ["Trujillo", "Perú · Abril de 2026", "Visita a Trujillo para asistir a la segunda edición de Despega Norte en la Cámara de Comercio de La Libertad.", fotosViajes.trujillo, "¡Parada en Trujillo! Aquí Sofia asistió a Despega Norte."],
+    ["Madrid", "España · Octubre–noviembre de 2026", "Recuerdos de la estancia en Madrid y del campus de Colmenarejo de la Universidad Carlos III de Madrid.", fotosViajes.madrid, "¡Llegamos a Madrid! En Proyectos encontrarás la investigación de Sofia en la UC3M."],
+    ["Valencia", "España · 1 de noviembre de 2026", "Visita a Valencia el 1 de noviembre, durante la estancia de Sofia en España.", fotosViajes.valencia, "¡Siguiente parada, Valencia! Aquí empieza la bitácora de noviembre."],
+    ["Toledo", "España · 23 de octubre de 2026", "Visita a Toledo el 23 de octubre, antes del viaje a Valencia.", fotosViajes.toledo, "¡Bienvenidos a Toledo! Esta fue la parada de octubre en la ruta por España."]
   ]],
   "sobre-mi": ["Sobre mí", "Estás en casa. Aquí puedes conocer a Sofia y a Soldado.", [
     ["Sofia Sharon Flores García", "Product Owner · UX/UI · Full-stack", "Formación en Ingeniería de Sistemas e Informática en la UNS. Me gusta unir diseño, código e investigación y explorar formas de hacer más inclusiva la tecnología.", [], "¡Te presento a Sofia! Aquí encontrarás también sus perfiles de LinkedIn y GitHub."],
-    ["Soldado", "Un rincón personal", "Aquí irán las fotos y recuerdos de Soldado.", [{ "file": "soldado-principal.jpg", "alt": "Primer plano de Soldado, un perrito de pelo claro y rizado." }], "¡Este es Soldado! Acércate a la foto para conocerlo mejor."]
+    ["Soldado", "Un rincón personal", "Aquí irán las fotos y recuerdos de Soldado.", [{ "file": "soldado-principal.jpg", "position": "50% 42%", "alt": "Primer plano de Soldado, un perrito de pelo claro y rizado." }], "¡Este es Soldado! Acércate a la foto para conocerlo mejor."]
   ]]
 };

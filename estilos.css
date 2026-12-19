@@ -124,7 +124,7 @@ h2:focus, h3:focus { outline: 0; }
 .pin[href="#logros"] { --x: 44%; --y: 14.5%; }
 .pin[href="#eventos"] { --x: 74.5%; --y: 34%; }
 .pin[href="#voluntariado"] { --x: 19%; --y: 58%; }
-.pin[href="#espana"] { --x: 69.5%; --y: 13%; }
+.pin[href="#viajes"] { --x: 69.5%; --y: 13%; }
 .pin[href="#sobre-mi"] { --x: 51.5%; --y: 65%; }
 .pin:focus-visible, .tool:focus-visible, .brand:focus-visible, #next:focus-visible {
   outline: 3px solid white;
@@ -134,6 +134,37 @@ h2:focus, h3:focus { outline: 0; }
 .pin:focus-visible::before, .pin:hover::before { background: #ffe193; }
 .pin:active { transform: translateY(2px); }
 
+/* El mapa de escritorio crece en proporción al original. En ventanas menores
+   se recortan los bordes y se mantienen los seis destinos a la vista. */
+@media (min-width: 960px), (min-width: 701px) and (orientation: landscape) and (pointer: fine) {
+  .scene {
+    --map-width: max(1672px, 100vw, 100dvh * 1672 / 941);
+    --map-height: calc(var(--map-width) * 941 / 1672);
+    --crop-x: calc((var(--map-width) - 100vw) / 2);
+    --crop-y: clamp(0px, (var(--map-height) - 100dvh) * .5, var(--map-height) * .15 - 76px);
+    width: var(--map-width);
+    height: auto;
+    aspect-ratio: 1672 / 941;
+    inset: calc(-1 * var(--crop-y)) auto auto 50%;
+    transform: translateX(-50%);
+  }
+  .world { height: auto; }
+  .pin {
+    left: clamp(var(--crop-x) + 120px, var(--x), 100% - var(--crop-x) - 108px);
+    top: clamp(var(--crop-y) + 78px, var(--y), var(--crop-y) + 72dvh);
+  }
+  .pin[href="#viajes"] {
+    --x: 72%;
+    left: min(var(--x), 100% - var(--crop-x) - 305px);
+  }
+  .pin[href="#voluntariado"] { top: min(58%, var(--crop-y) + 64dvh); }
+}
+@media (min-width: 960px) and (max-width: 1199px),
+       (min-width: 701px) and (max-width: 959px) and (orientation: landscape) and (pointer: fine) {
+  .pin[href="#logros"] { left: max(var(--x), var(--crop-x) + 320px); }
+  .pin[href="#viajes"] { left: min(var(--x), 100% - var(--crop-x) - 213px); }
+}
+
 /* Cabecera flotante */
 .hud, .actions, .panel-top, .tools, .search, .controls, .profile-links, .back {
   display: flex;
@@ -142,7 +173,7 @@ h2:focus, h3:focus { outline: 0; }
 .hud { justify-content: space-between; gap: 14px; pointer-events: none; }
 .hud a, .hud button { pointer-events: auto; }
 .brand { padding: 11px 19px 14px 15px; gap: 13px; }
-.brand svg { width: 46px; height: 46px; }
+.brand img { width: 46px; height: 46px; }
 .brand h1 { font: 26px/1.2 var(--pixel); text-shadow: 2px 2px #261530; }
 .brand p { font: 600 14px/1.3 "Segoe UI", system-ui, sans-serif; color: #ffd993; margin-top: 3px; }
 .actions { gap: 16px; }
@@ -332,23 +363,70 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
   box-shadow: 0 0 0 2px var(--cream);
   font: 18px var(--pixel);
 }
-.expanded .photo::after { content: "-"; }
-.photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Solo la miniatura se recorta. El visor reutiliza el archivo completo. */
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#viewer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+}
+#viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; }
+#viewer::backdrop { background: #170f21d9; }
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#zoom, .add-photos {
+  background: var(--cream);
+  color: var(--ink);
+  padding: 7px 12px;
+  border: 2px solid var(--ink);
+  box-shadow: inset 0 -3px var(--honey);
+  font-size: 14px;
+  font-weight: 600;
+}
+#zoom:hover, .add-photos:hover { background: var(--gold); }
+#viewer :focus-visible { outline-color: var(--gold); }
+.full-photo { display: flex; overflow: auto; overscroll-behavior: contain; }
+.full-photo img {
+  display: block;
+  flex: none;
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.original .full-photo img { max-width: none; max-height: none; cursor: zoom-out; }
+.upload { margin-top: 10px; text-align: center; }
+.upload p:not(:empty) { margin-top: 6px; font-size: 13px; color: var(--muted); }
+@media (max-width: 430px) {
+  .viewer-bar { gap: 8px; font-size: 12px; }
+  #zoom { padding-inline: 7px; font-size: 12px; }
+}
 .controls { margin-top: 10px; justify-content: space-between; }
 .controls button { width: 46px; }
 .controls svg { width: 18px; height: 18px; }
-.details:has(.expanded) { display: block; }
-.details:has(.expanded) > :first-child { display: none; }
-.expanded .image-slot { height: min(55dvh, 680px); }
-.expanded .photo { cursor: zoom-out; }
 
-.pin[href="#espana"]::after { right: 12%; }
+.pin[href="#viajes"]::after { right: 12%; }
 
 @media (max-width: 1199px), (max-height: 680px) {
   #buscador span { display: none; }
   #buscador { width: 46px; padding-inline: 0; }
   .brand { gap: 9px; padding: 9px 14px 12px; }
-  .brand svg { width: 38px; height: 38px; }
+  .brand img { width: 38px; height: 38px; }
   .brand h1 { font-size: 22px; }
   .brand p { font-size: 12px; }
   .dialog { width: min(92vw, 890px); }
@@ -357,7 +435,7 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
 @media (max-width: 930px) {
   .brand p { display: none; }
   .pin[href="#logros"] { --x: 41%; }
-  .pin[href="#espana"] { --x: 68%; }
+  .pin[href="#viajes"] { --x: 68%; }
   .entry h3 { font-size: 20px; }
   #speech { font-size: 15px; }
   .dialog { padding-left: 22px; }
@@ -366,7 +444,7 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
 @media (max-width: 700px) {
   :root { --margin: 15px; --bottom: 17px; }
   .brand { gap: 5px; padding: 6px 9px 9px; }
-  .brand svg { width: 30px; height: 30px; }
+  .brand img { width: 30px; height: 30px; }
   .brand h1 { font-size: 18px; }
   .actions { gap: 12px; }
   .tool, #sonido, #buscador { width: 40px; height: 41px; }
@@ -401,7 +479,6 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
   .entry h3 { font-size: 18px; }
   .image-slot { height: clamp(128px, 22dvh, 230px); }
   .gallery:not(.has-photos) .image-slot { height: 120px; }
-  .expanded .image-slot { height: 43dvh; }
 }
 @media (max-width: 400px) {
   .pin { font-size: 13px; padding-inline: 8px; }
@@ -411,7 +488,7 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
   .search svg { display: none; }
 }
 @media (max-width: 365px) {
-  .brand svg { width: 24px; height: 24px; }
+  .brand img { width: 24px; height: 24px; }
   .brand h1 { font-size: 16px; }
   .pin { gap: 4px; font-size: 12px; padding-inline: 7px; }
   .dialog { padding-right: 78px; }
@@ -422,7 +499,7 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
 
 @media (max-height: 660px) {
   :root { --bottom: 14px; --margin: 14px; --cat: 110px; }
-  .pin[href="#espana"] { --y: 16%; }
+  .pin[href="#viajes"] { --y: 16%; }
   .pin[href="#logros"] { --y: 16%; }
   .dialog { min-height: 90px; padding-block: 19px 10px; }
   #speech { font-size: 14px; line-height: 1.38; }
@@ -440,13 +517,13 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
   :root { --margin: 12px; --cat: 90px; }
   .brand { padding: 4px 8px 6px; }
   .brand h1 { font-size: 16px; }
-  .brand svg { width: 27px; height: 27px; }
+  .brand img { width: 27px; height: 27px; }
   .brand p { display: none; }
   .tool, #sonido, #buscador { width: 38px; height: 38px; }
   .actions { gap: 12px; }
   .pin { font-size: 13px; min-height: 35px; padding: 5px 9px 8px; }
   .pin[href="#logros"] { --y: 17%; }
-  .pin[href="#espana"] { --y: 17%; --x: 69%; }
+  .pin[href="#viajes"] { --y: 17%; --x: 69%; }
   .pin[href="#eventos"] { --y: 40%; }
   .pin[href="#proyectos"] { --y: 35%; }
   .pin[href="#voluntariado"] { --y: 59%; }
@@ -475,7 +552,7 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
 }
 
 /* En vertical cada enlace aparece como punto en el mapa y botón en la leyenda. */
-@media (max-aspect-ratio: 1/1), (max-width: 560px) and (min-height: 420px) {
+@media (max-aspect-ratio: 1/1) and (max-width: 959px), (max-width: 560px) and (min-height: 420px) {
   :root {
     --row: clamp(42px, 6.3dvh, 62px);
     --gap: clamp(11px, 1.7dvh, 19px);
@@ -485,7 +562,7 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
   .game { background: #34213f; }
   .brand { background: none; box-shadow: none; padding: 0; filter: none; }
   .brand::before { display: none; }
-  .brand svg { width: clamp(32px, 9vw, 46px); height: clamp(32px, 9vw, 46px); }
+  .brand img { width: clamp(32px, 9vw, 46px); height: clamp(32px, 9vw, 46px); }
   .brand h1 { font-size: clamp(17px, 5vw, 26px); }
   .brand p { display: block; font-size: clamp(11px, 2.85vw, 14px); }
   .scene, .overlay { grid-column: 1; grid-row: 2; }
@@ -537,7 +614,7 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
   .pin::before, .pin::after { display: none; }
   .pin svg { width: clamp(20px, 6vw, 32px); height: clamp(20px, 6vw, 32px); }
   .pin[href="#logros"] { --x: 43%; --pos: .19; }
-  .pin[href="#espana"] { --x: 87%; --pos: .18; }
+  .pin[href="#viajes"] { --x: 87%; --pos: .18; }
   .pin[href="#proyectos"] { --x: 15%; --pos: .36; }
   .pin[href="#eventos"] { --x: 79%; --pos: .45; }
   .pin[href="#voluntariado"] { --x: 14%; --pos: .65; }
@@ -578,17 +655,17 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
 
 @media (min-width: 561px) and (max-width: 789px) and (orientation: landscape) {
   .brand { gap: 5px; padding: 5px 8px 8px; }
-  .brand svg { width: 26px; height: 26px; }
+  .brand img { width: 26px; height: 26px; }
   .brand h1 { font-size: 15px; }
   .pin { font-size: 13px; padding-inline: 8px; gap: 5px; }
   .pin[href="#logros"] { --x: 39%; }
-  .pin[href="#espana"] { --x: 66%; }
+  .pin[href="#viajes"] { --x: 66%; }
   .companion { width: min(110px, var(--cat)); }
 }
 @media (max-width: 620px) and (orientation: landscape) {
   .pin { font-size: 12px; padding-inline: 6px; }
   .pin[href="#logros"] { --x: 37%; }
-  .pin[href="#espana"] { --x: 64%; }
+  .pin[href="#viajes"] { --x: 64%; }
 }
 @media (max-height: 500px) and (orientation: portrait) {
   .game { --row: 36px; --gap: 9px; --cat: 80px; }
