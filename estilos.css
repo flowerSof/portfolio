@@ -134,17 +134,27 @@ h2:focus, h3:focus { outline: 0; }
 .pin:focus-visible::before, .pin:hover::before { background: #ffe193; }
 .pin:active { transform: translateY(2px); }
 
-/* El mapa de escritorio crece en proporción al original. En ventanas menores
-   se recortan los bordes y se mantienen los seis destinos a la vista. */
+/* La escena de escritorio conserva la resolución nativa del PNG.
+   El marco se centra si sobra espacio y recorta los bordes si falta. */
 @media (min-width: 960px), (min-width: 701px) and (orientation: landscape) and (pointer: fine) {
+  body {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+  }
+  .game {
+    --map-width: 1672px;
+    --map-height: 941px;
+    width: min(100%, var(--map-width));
+    max-height: var(--map-height);
+    box-shadow: 0 0 0 3px #694361, 0 14px 44px #170d2380;
+  }
   .scene {
-    --map-width: max(1672px, 100vw, 100dvh * 1672 / 941);
-    --map-height: calc(var(--map-width) * 941 / 1672);
-    --crop-x: calc((var(--map-width) - 100vw) / 2);
-    --crop-y: clamp(0px, (var(--map-height) - 100dvh) * .5, var(--map-height) * .15 - 76px);
+    --crop-x: max(0px, (var(--map-width) - 100vw) / 2);
+    --crop-y: clamp(0px, (var(--map-height) - 100dvh) / 2, 65px);
     width: var(--map-width);
-    height: auto;
-    aspect-ratio: 1672 / 941;
+    height: var(--map-height);
     inset: calc(-1 * var(--crop-y)) auto auto 50%;
     transform: translateX(-50%);
   }

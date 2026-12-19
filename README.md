@@ -19,7 +19,7 @@ Elige un punto del mapa. En vertical también puedes tocar su nombre debajo del 
 - La flecha bajo el diálogo muestra otro mensaje del gatito. El altavoz activa o silencia los efectos de navegación, desactivados al iniciar.
 - Usa **Atrás** para recuperar la lista filtrada, **Esc** para salir de la vista actual y la **×** o el nombre de Sofia para volver al mapa.
 
-En escritorio, el mapa parte de 1672 × 941 px. Si la ventana es menor, se recortan los bordes. Cuando se necesita más espacio, el mapa crece con la misma escala horizontal y vertical. La flor de la cabecera y de la pestaña usa [imagenes/flor.svg](imagenes/flor.svg).
+En escritorio, el mapa conserva sus 1672 × 941 px. En pantallas grandes queda centrado con márgenes oscuros. En ventanas más pequeñas se recortan los bordes y los seis destinos siguen visibles. La flor de la cabecera y de la pestaña usa [imagenes/flor.svg](imagenes/flor.svg).
 
 ### Enlaces a fichas
 
