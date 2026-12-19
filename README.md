@@ -1,4 +1,4 @@
-# Portafolio de Sofía Sharon Flores García
+# Portafolio de Sofia Sharon Flores García
 
 Abre [index.html](index.html) con doble clic. El mapa de Áncash, los diálogos del gatito, el buscador y las galerías funcionan desde el disco con JavaScript activado. No se necesitan instalaciones, servidor, compilación, claves ni conexión a internet. Solo los enlaces a LinkedIn y GitHub llevan a otros sitios.
 
@@ -17,7 +17,7 @@ Elige un punto del mapa. En vertical también puedes tocar su nombre debajo del 
 
 - Las flechas de la galería o las teclas ← y → cambian de foto. Pulsa una imagen para ampliarla y vuelve a pulsarla para reducirla.
 - La flecha bajo el diálogo muestra otro mensaje del gatito. El altavoz activa o silencia los efectos de navegación, desactivados al iniciar.
-- Usa **Atrás** para recuperar la lista filtrada, **Esc** para salir de la vista actual y la **×** o el nombre de Sofía para volver al mapa.
+- Usa **Atrás** para recuperar la lista filtrada, **Esc** para salir de la vista actual y la **×** o el nombre de Sofia para volver al mapa.
 
 ### Enlaces a fichas
 

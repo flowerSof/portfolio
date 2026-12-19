@@ -197,7 +197,7 @@ function showEntry(key, number, position) {
     };
   }
 
-  document.title = name + " · Sofía Flores";
+  document.title = name + " · Sofia Flores";
   $(".entry h3").textContent = name;
   $(".meta").textContent = meta;
   $(".description").textContent = description;
@@ -230,7 +230,7 @@ function readRoute() {
     returnFocus = destination ? map.querySelector('a[href="#' + key + '"]') : $("#buscador");
     section.textContent = destination ? destination[0] : "Buscar";
     $("#section-icon").setAttribute("href", "#ico-" + key);
-    document.title = section.textContent + " · Sofía Flores";
+    document.title = section.textContent + " · Sofia Flores";
     content.scrollTop = 0;
     if (destination?.[2][number - 1]) showEntry(key, number, Number(route[3]));
     else showList(key);
