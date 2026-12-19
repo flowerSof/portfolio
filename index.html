@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#34213f">
+  <title>Sofía Sharon Flores García · Portafolio</title>
+  <meta name="description" content="Recorre Áncash con un gatito guía y descubre los proyectos, logros, eventos, voluntariados y la pasantía en España de Sofía Sharon Flores García.">
+  <link rel="icon" href="imagenes/gato-pixel.png">
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="catalogo-pixel.js"></script>
+  <script defer src="portfolio.js"></script>
+</head>
+<body>
+  <!-- Iconos compartidos por los marcadores y sus paneles. -->
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="flor" viewBox="0 0 20 20">
+      <path fill="#261832" d="M7 0h6v1h1v3h3v1h2v5h-1v1h-3v3h4v3h-2v2h-5v1H8v-1H3v-2H1v-3h4v-3H2v-1H1V5h2V4h3V1h1z"/>
+      <path fill="#509d69" d="M9 12h2v5h2v-2h3v-1h2v2h-2v2h-4v1H8v-1H4v-2H2v-2h4v1h1v1h2z"/>
+      <path fill="#b5e876" d="M2 14h4v1h1v1H4v-1H2zm11 2h2v-1h3v1h-2v1h-3z"/>
+      <path fill="#bc435f" d="M7 2h6v3h4v1h1v4h-4v1h1v3h-1v1h-3v-1H9v1H6v-1H5v-3h1v-1H2V6h1V5h4z"/>
+      <path fill="#ff839a" d="M7 1h6v4h4v1h1v3h-5v1h1v3h-3v-1H9v1H6v-3h1V9H2V6h1V5h4z"/>
+      <path fill="#ffd0bf" d="M8 1h4v1H9v2H8zM3 6h3v1H4v1H3zm11-1h2v1h-2z"/>
+      <path fill="#903549" d="M8 5h4v1h1v4h-1v1H8v-1H7V6h1z"/>
+      <path fill="#ffb637" d="M8 6h4v4H8z"/><path fill="#fff491" d="M8 6h3v2H8z"/>
+    </symbol>
+    <symbol id="ico-proyectos" viewBox="0 0 16 16">
+      <path fill="#392038" d="M5 1h6v1h1v2h3v1h1v9h-1v1H1v-1H0V5h1V4h3V2h1zm1 3h4V3H6z" fill-rule="evenodd"/>
+      <path fill="#ac5531" d="M1 5h14v9H1z"/>
+      <path fill="#ef9144" d="M1 5h14v3H1zm1 5h12v3H2z"/>
+      <path fill="#ffcd69" d="M1 5h13v1H1zm4-3h6v1H5z"/>
+      <path fill="#622f39" d="M1 8h14v1H1zM6 7h4v4H6zM3 5h1v9H3zm9 0h1v9h-1z"/>
+      <path fill="#ffe376" d="M7 8h2v2H7zM3 8h1v1H3zm9 0h1v1h-1z"/>
+    </symbol>
+    <symbol id="ico-logros" viewBox="0 0 16 16">
+      <path fill="#412133" fill-rule="evenodd" d="M3 1h10v1h3v5h-1v1h-1v1h-3v1h-1v2h2v1h1v3H3v-3h1v-1h2v-2H5V9H2V8H1V7H0V2h3zM2 4v2h1v1h1V4zm10 0v3h1V6h1V4z"/>
+      <path fill="#ed8c17" d="M4 2h8v5h-1v1h-1v1H9v4H7V9H6V8H5V7H4zM1 3h3v1H2v2H1zm11 0h3v3h-1V4h-2z"/>
+      <path fill="#ffda31" d="M4 2h7v5h-1v1H6V7H5V6H4zm3 7h1v3H7zM2 6h1v1h1v1H3V7H2zm10 1h1V6h1v1h-1v1h-1z"/>
+      <path fill="#fff6a3" d="M4 2h8v1H4zm1 2h2v2H5z"/>
+      <path fill="#a95330" d="M4 14h8v1H4z"/><path fill="#ffc341" d="M5 13h6v1H5z"/>
+    </symbol>
+    <symbol id="ico-eventos" viewBox="0 0 16 16">
+      <path fill="#3b2440" d="M3 1h2v1h6V1h2v1h2v1h1v11h-1v1H1v-1H0V3h1V2h2z"/>
+      <path fill="#da4562" d="M1 3h14v4H1z"/><path fill="#ff8082" d="M1 3h14v1H1z"/>
+      <path fill="#fffaf0" d="M1 7h14v7H1z"/><path fill="#d8c5d4" d="M1 13h14v1H1z"/>
+      <path fill="#42283e" d="M3 2h2v3H3zm8 0h2v3h-2zM1 6h14v1H1z"/>
+      <path fill="#856193" d="M3 8h2v2H3zm4 0h2v2H7zm4 0h2v2h-2zm-8 3h2v1H3zm4 0h2v1H7z"/>
+      <path fill="#e93f62" d="M11 11h2v2h-2z"/>
+    </symbol>
+    <symbol id="ico-voluntariado" viewBox="0 0 16 16">
+      <path fill="#3f1c39" d="M2 2h5v1h2V2h5v1h1v1h1v5h-2v2h-2v2h-2v1H9v1H7v-1H6v-1H4v-2H2V9H0V4h1V3h1z"/>
+      <path fill="#c02d5e" d="M2 3h4v1h1v1h2V4h1V3h4v1h1v4h-2v2h-2v2H9v1H7v-1H5v-2H3V8H1V4h1z"/>
+      <path fill="#ff586b" d="M2 3h4v1h1v1h2V4h1V3h3v1h1v3h-2v2h-2v2H6v-1H4V8H2V7H1V4h1z"/>
+      <path fill="#ffddc5" d="M3 4h2v1H3v2H2V5h1z"/>
+    </symbol>
+    <symbol id="ico-espana" viewBox="0 0 16 16">
+      <path fill="#322443" d="M13 0h3v3h-1v1h-1v1h-1v7h-1v1h-2v-2H9V9H8V8H7v1H6v1H5v4H4v1H2v-2H0v-2h1v-1h3V9h1V8h1V7H5V6H3V5H1V3h1V2h8V1h2V0z"/>
+      <path fill="#6096d1" d="M2 3h8V2h2V1h3v2h-1v1h-1v1h-1v7h-1v-2h-1V8H9V7H7v1H6v1H5v1H4v3H3v-1H1v-1h3v-1h1V9h1V8h1V6H6V5H4V4H2z"/>
+      <path fill="#adf3fd" d="M3 3h7V2h2V1h3v1h-2v1h-1v1h-1v1h-1v1H9v1H7V5H6V4H3zm8 3h1v4h-1V8h-1V7h1z"/>
+      <path fill="#fff" d="M12 1h3v1h-3zm-3 2h2v1H9z"/>
+    </symbol>
+    <symbol id="ico-sobre-mi" viewBox="0 0 16 16">
+      <path fill="#3c2137" d="M7 1h2v1h1v1h2V2h2v4h1v1h1v3h-2v5H2v-5H0V7h1V6h1V5h2V4h1V3h1V2h1z"/>
+      <path fill="#ffcf7b" d="M3 8h2V7h1V6h1V5h2v1h1v1h1v1h2v6H3z"/>
+      <path fill="#b84344" d="M1 7h2V6h1V5h1V4h1V3h1V2h2v1h1v1h1v1h1v1h1v1h2v2h-2V8h-2V7h-1V6H9V5H7v1H6v1H5v1H3v1H1z"/>
+      <path fill="#ff8055" d="M2 7h1V6h1V5h1V4h1V3h1V2h2v1h1v1H7v1H6v1H5v1H4v1H2z"/>
+      <path fill="#693342" d="M6 9h4v5H6zM3 13h3v1H3zm7 0h3v1h-3z"/>
+      <path fill="#fff1ab" d="M4 9h1v2H4zm7 0h1v2h-1zm-3 2h1v1H8z"/>
+    </symbol>
+    <symbol id="ico-buscar" viewBox="0 0 16 16">
+      <path fill="currentColor" fill-rule="evenodd" d="M3 1h7v1h2v2h1v6h-1v1h1v1h2v2h1v2h-3v-1h-1v-1h-1v-1h-1v-1H3v-1H1V9H0V4h1V2h2zm1 2v1H3v1H2v3h1v1h1v1h5V9h1V8h1V5h-1V4H9V3z"/>
+    </symbol>
+    <symbol id="pata" viewBox="0 0 16 16">
+      <path fill="currentColor" d="M4 1h3v4H4zm5 0h3v4H9zM0 5h3v4H0zm13 0h3v4h-3zM6 7h4v1h1v2h2v1h1v3h-1v1H9v-1H7v1H3v-1H2v-3h1v-1h2V8h1z"/>
+    </symbol>
+    <symbol id="flecha" viewBox="0 0 12 12">
+      <path fill="currentColor" d="M3 0h3v2h2v2h2v4H8v2H6v2H3V9h2V7h2V5H5V3H3z"/>
+    </symbol>
+  </svg>
+
+  <main class="game">
+    <header class="hud">
+      <a class="brand" href="#mapa" aria-label="Sofía Flores, volver al mapa">
+        <svg aria-hidden="true"><use href="#flor"/></svg>
+        <div>
+          <h1>Sofía Flores</h1>
+          <p>Product Owner · UX/UI · Full-stack</p>
+        </div>
+      </a>
+      <div class="actions">
+        <button class="tool" id="sonido" type="button" aria-label="Sonidos del juego" aria-pressed="false" title="Activar sonidos">
+          <svg viewBox="0 0 18 16" aria-hidden="true" fill="currentColor">
+            <path d="M0 5h4V4h1V3h1V2h1V1h2v14H7v-1H6v-1H5v-1H4v-1H0z"/>
+            <path class="mute" d="M11 5h2v1h1v1h1V6h1V5h2v2h-1v2h1v2h-2v-1h-1V9h-1v1h-1v1h-2V9h1V7h-1z"/>
+            <path class="volume" d="M11 5h1v1h1v4h-1v1h-1zm3-3h1v1h1v2h1v6h-1v2h-1v1h-1v-3h1V5h-1z"/>
+          </svg>
+        </button>
+        <a class="tool" id="buscador" href="#buscar" aria-label="Buscar en todo el portafolio">
+          <svg aria-hidden="true"><use href="#ico-buscar"/></svg><span>Buscar</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="scene">
+      <img class="world" src="imagenes/mapa-pixel.png" alt="Mapa pixelado de Áncash entre montañas nevadas, con un río y caminos que unen seis destinos." fetchpriority="high">
+      <nav class="map" aria-label="Destinos de Áncash">
+        <a class="pin" href="#proyectos"><svg aria-hidden="true"><use href="#ico-proyectos"/></svg>Proyectos</a>
+        <a class="pin" href="#logros"><svg aria-hidden="true"><use href="#ico-logros"/></svg>Logros</a>
+        <a class="pin" href="#eventos"><svg aria-hidden="true"><use href="#ico-eventos"/></svg>Eventos</a>
+        <a class="pin" href="#voluntariado"><svg aria-hidden="true"><use href="#ico-voluntariado"/></svg>Voluntariados</a>
+        <a class="pin" href="#espana"><svg aria-hidden="true"><use href="#ico-espana"/></svg>Pasantía en España</a>
+        <a class="pin" href="#sobre-mi"><svg aria-hidden="true"><use href="#ico-sobre-mi"/></svg>Sobre mí</a>
+      </nav>
+    </div>
+
+    <div class="overlay" hidden>
+      <section class="panel frame" aria-labelledby="section">
+        <div class="panel-top">
+          <svg aria-hidden="true"><use id="section-icon"/></svg>
+          <h2 id="section" tabindex="-1"></h2>
+          <a class="close" href="#mapa" aria-label="Cerrar y volver al mapa" title="Volver al mapa (Esc)">×</a>
+        </div>
+        <div id="body"></div>
+      </section>
+    </div>
+
+    <section class="dialog frame" aria-labelledby="speaker">
+      <h2 id="speaker"><svg aria-hidden="true"><use href="#pata"/></svg>Gatito guía</h2>
+      <p id="speech" aria-live="polite" aria-atomic="true"></p>
+      <button type="button" id="next" title="Siguiente diálogo" aria-label="Siguiente diálogo"></button>
+      <div class="companion">
+        <img class="cat" src="imagenes/gato-pixel.png" alt="Gatito blanco con una mancha crema en la cabeza">
+        <svg class="heart" aria-hidden="true"><use href="#ico-voluntariado"/></svg>
+      </div>
+    </section>
+    <noscript>Activa JavaScript para explorar las fichas y sus galerías.</noscript>
+  </main>
+
+  <template id="list-template">
+    <div class="tools">
+      <label class="search">
+        <svg aria-hidden="true"><use href="#ico-buscar"/></svg>
+        <input type="search" autocomplete="off" maxlength="100">
+      </label>
+      <span class="count" role="status"></span>
+    </div>
+    <ul class="rows"></ul>
+    <p class="empty" hidden>No encontré fichas para esa búsqueda. Prueba con otra palabra.</p>
+  </template>
+
+  <template id="entry-template">
+    <article class="entry">
+      <a class="back"><svg aria-hidden="true"><use href="#flecha"/></svg><span></span></a>
+      <div class="details">
+        <div>
+          <h3 tabindex="-1"></h3>
+          <p class="meta"></p>
+          <p class="description"></p>
+          <div class="profile-links"></div>
+        </div>
+        <section class="gallery" aria-label="Galería de fotos">
+          <div class="image-slot"></div>
+          <div class="controls">
+            <button type="button" aria-label="Imagen anterior"><svg aria-hidden="true"><use href="#flecha"/></svg></button>
+            <span aria-live="polite"></span>
+            <button type="button" aria-label="Imagen siguiente"><svg aria-hidden="true"><use href="#flecha"/></svg></button>
+          </div>
+        </section>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
