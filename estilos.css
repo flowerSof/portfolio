@@ -134,8 +134,7 @@ h2:focus, h3:focus { outline: 0; }
 .pin:focus-visible::before, .pin:hover::before { background: #ffe193; }
 .pin:active { transform: translateY(2px); }
 
-/* La escena de escritorio conserva la resolución nativa del PNG.
-   El marco se centra si sobra espacio y recorta los bordes si falta. */
+/* Un solo factor de escala para el mapa y sus puntos, del 100 % al 120 %. */
 @media (min-width: 960px), (min-width: 701px) and (orientation: landscape) and (pointer: fine) {
   body {
     min-height: 100dvh;
@@ -144,30 +143,33 @@ h2:focus, h3:focus { outline: 0; }
     place-items: center;
   }
   .game {
-    --map-width: 1672px;
-    --map-height: 941px;
+    --map-width: clamp(1672px, min(100vw, 200dvh), 1672px * 1.2);
+    --map-height: calc(var(--map-width) * 941 / 1672);
+    --header-height: 0px;
+    --extra-height: 0px;
     width: min(100%, var(--map-width));
-    max-height: var(--map-height);
+    max-height: calc(var(--header-height) + var(--map-height) + var(--extra-height));
     box-shadow: 0 0 0 3px #694361, 0 14px 44px #170d2380;
   }
   .scene {
     --crop-x: max(0px, (var(--map-width) - 100vw) / 2);
-    --crop-y: clamp(0px, (var(--map-height) - 100dvh) / 2, 65px);
+    --available: calc(100dvh - var(--header-height));
+    --crop-y: clamp(0px, (var(--map-height) - var(--available)) / 2, var(--map-height) * .15 - 76px);
     width: var(--map-width);
     height: var(--map-height);
-    inset: calc(-1 * var(--crop-y)) auto auto 50%;
+    inset: calc(var(--header-height) - var(--crop-y)) auto auto 50%;
     transform: translateX(-50%);
   }
   .world { height: auto; }
   .pin {
     left: clamp(var(--crop-x) + 120px, var(--x), 100% - var(--crop-x) - 108px);
-    top: clamp(var(--crop-y) + 78px, var(--y), var(--crop-y) + 72dvh);
+    top: clamp(var(--crop-y) + 78px, var(--y), var(--crop-y) + var(--available) * .72);
   }
   .pin[href="#viajes"] {
     --x: 72%;
     left: min(var(--x), 100% - var(--crop-x) - 305px);
   }
-  .pin[href="#voluntariado"] { top: min(58%, var(--crop-y) + 64dvh); }
+  .pin[href="#voluntariado"] { top: min(58%, var(--crop-y) + var(--available) * .64); }
 }
 @media (min-width: 960px) and (max-width: 1199px),
        (min-width: 701px) and (max-width: 959px) and (orientation: landscape) and (pointer: fine) {
@@ -561,7 +563,31 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
   .heart, #next::after { animation: none; }
 }
 
-/* En vertical cada enlace aparece como punto en el mapa y botón en la leyenda. */
+/* Cuando la pantalla supera la imagen original, la cabecera sale del paisaje. */
+@media (min-width: 1673px), (min-width: 960px) and (min-height: 942px) {
+  body {
+    background: url("imagenes/estrellas.svg") center,
+      radial-gradient(ellipse at center, #55355d, #261a33 85%);
+  }
+  .game {
+    --header-height: clamp(68px, 8dvh, 88px);
+    --extra-height: 216px;
+    padding-top: 0;
+    background: #34213f;
+  }
+  .hud {
+    height: var(--header-height);
+    margin-inline: calc(-1 * var(--margin));
+    padding-inline: var(--margin);
+    background: #34213f;
+    border-bottom: 3px solid #e4a371;
+  }
+  .brand { background: none; box-shadow: none; padding: 0; filter: none; }
+  .brand::before, #buscador span { display: none; }
+  #buscador { width: 46px; padding-inline: 0; }
+}
+
+/* En vertical el mapa y la leyenda ocupan la fila entre cabecera y diálogo. */
 @media (max-aspect-ratio: 1/1) and (max-width: 959px), (max-width: 560px) and (min-height: 420px) {
   :root {
     --row: clamp(42px, 6.3dvh, 62px);
@@ -597,6 +623,12 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
     height: calc(var(--land) + 22px);
     background: linear-gradient(transparent 76%, #34213f 100%);
   }
+}
+
+/* El marcador y su botón en la leyenda son partes de un único enlace. */
+@media (max-aspect-ratio: 1/1) and (max-width: 959px), (max-width: 560px) and (min-height: 420px),
+       (min-width: 960px) and (min-height: 1380px),
+       (min-width: 960px) and (max-width: 1672px) and (min-height: 1200px) {
   .map {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -656,6 +688,54 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
   .pin:is(:hover, :focus-visible, :active), .pin:is(:hover, :focus-visible, :active) .marker { background: var(--gold); }
   .marker svg { width: 72%; height: 72%; }
   .overlay { padding-bottom: 44px; }
+}
+
+/* En monitores altos, la leyenda aprovecha el espacio bajo el paisaje. */
+@media (min-width: 960px) and (min-height: 1380px),
+       (min-width: 960px) and (max-width: 1672px) and (min-height: 1200px) {
+  .game {
+    --row: 60px;
+    --gap: 18px;
+    --legend: calc(var(--row) + 24px);
+    --footer: 222px;
+    --extra-height: calc(var(--legend) + var(--footer));
+  }
+  .scene {
+    --land: var(--map-height);
+    --legend-end: min(var(--available) - var(--footer), var(--land) + var(--legend));
+  }
+  .scene::after {
+    background: linear-gradient(transparent 76%, #34213f min(100%, var(--legend-end)));
+  }
+  .map {
+    height: var(--legend-end);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: var(--row);
+    padding-inline: calc(var(--crop-x) + var(--margin));
+  }
+  .pin, .pin:hover, .pin:focus-visible, .pin:active {
+    justify-content: center;
+    gap: 12px;
+    padding-inline: 10px;
+  }
+  .marker {
+    left: clamp(var(--crop-x) + 52px, var(--x), 100% - var(--crop-x) - 52px);
+  }
+  .pin[href="#logros"] { --x: 44%; --pos: .145; }
+  .pin[href="#viajes"] { --x: 82%; --pos: .09; }
+  .pin[href="#proyectos"] { --x: 19%; --pos: .31; }
+  .pin[href="#eventos"] { --x: 74.5%; --pos: .34; }
+  .pin[href="#voluntariado"] { --x: 19%; --pos: .58; }
+  .pin[href="#sobre-mi"] { --x: 51.5%; --pos: .65; }
+  .dialog { width: 100%; }
+  .companion { width: 176px; }
+}
+@media (min-width: 960px) and (max-width: 1499px) and (min-height: 1200px) {
+  .game { --legend: calc(2 * var(--row) + var(--gap) + 24px); }
+  .map {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, var(--row));
+  }
 }
 @media (max-width: 360px) and (orientation: portrait) {
   .brand p { display: none; }
