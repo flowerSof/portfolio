@@ -27,7 +27,7 @@
 [hidden] { display: none !important; }
 body, h1, h2, h3, p, ul { margin: 0; }
 body {
-  background: var(--ink);
+  background: url("imagenes/estrellas.svg") center, radial-gradient(ellipse at center, #55355d, #261a33 85%);
   color: var(--ink);
   font: 16px/1.45 "Segoe UI", system-ui, sans-serif;
 }
@@ -43,6 +43,8 @@ h2:focus, h3:focus { outline: 0; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  width: min(100%, 2070px);
+  margin-inline: auto;
   height: 100vh;
   height: 100dvh;
   display: grid;
@@ -50,26 +52,26 @@ h2:focus, h3:focus { outline: 0; }
   padding: var(--margin) var(--margin) var(--bottom);
 }
 
-/* El paisaje y los marcadores comparten el mismo sistema de coordenadas. */
+/* El paisaje y los marcadores comparten las coordenadas de la imagen. */
+.stage {
+  grid-area: 2 / 1;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  min-width: 0;
+  margin-block: 14px 28px;
+}
 .scene {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  --map-ratio: calc(1672 / 941);
+  --scene-width: min(100cqw, calc(100cqh * var(--map-ratio)), 2006px);
+  position: relative;
+  width: var(--scene-width);
+  aspect-ratio: var(--map-ratio);
+  box-shadow: 0 0 0 3px #9d5c48, 0 9px 24px #170d2380;
 }
-.world, .map, .scene::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.world, .map { position: absolute; inset: 0; width: 100%; height: 100%; }
 .world, .cat { pointer-events: none; user-select: none; image-rendering: pixelated; }
-.scene::after {
-  content: "";
-  pointer-events: none;
-  background: linear-gradient(to top, #29163388, transparent 27%);
-}
-.map { z-index: 1; }
+
 .pin, .brand, .tool, #speaker {
   display: flex;
   align-items: center;
@@ -92,10 +94,11 @@ h2:focus, h3:focus { outline: 0; }
 }
 .pin, .tool, .brand, #speaker { background: var(--ink); }
 .pin {
+  --pointer-x: 50%;
   position: absolute;
-  left: var(--x);
-  top: var(--y);
-  translate: -50% -100%;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--y) * 100%);
+  translate: calc(-1 * var(--pointer-x)) calc(-100% - 14px);
   font-size: clamp(16px, 1.35vw, 22px);
   text-shadow: 0 1px #fffcdf;
   color: var(--ink);
@@ -113,19 +116,22 @@ h2:focus, h3:focus { outline: 0; }
   content: "";
   width: 24px;
   height: 15px;
+  left: var(--pointer-x);
   bottom: -14px;
+  translate: -50% 0;
   background: var(--ink);
   clip-path: polygon(0 0, 100% 0, 100% 40%, 87.5% 40%, 87.5% 60%, 75% 60%, 75% 80%, 62.5% 80%,
     62.5% 100%, 37.5% 100%, 37.5% 80%, 25% 80%, 25% 60%, 12.5% 60%, 12.5% 40%, 0 40%);
 }
 .marker { display: none; }
 .pin svg { width: 1.48em; height: 1.48em; }
-.pin[href="#proyectos"] { --x: 19%; --y: 31%; }
-.pin[href="#logros"] { --x: 44%; --y: 14.5%; }
-.pin[href="#eventos"] { --x: 74.5%; --y: 34%; }
-.pin[href="#voluntariado"] { --x: 19%; --y: 58%; }
-.pin[href="#viajes"] { --x: 69.5%; --y: 13%; }
-.pin[href="#sobre-mi"] { --x: 51.5%; --y: 65%; }
+.pin[href="#proyectos"] { --x: .181; --y: .786; }
+.pin[href="#logros"] { --x: .089; --y: .234; --pointer-x: 64%; }
+.pin[href="#eventos"] { --x: .445; --y: .800; }
+.pin[href="#voluntariado"] { --x: .685; --y: .819; }
+.pin[href="#viajes"] { --x: .252; --y: .329; }
+.pin[href="#sobre-mi"] { --x: .949; --y: .675; --pointer-x: 83%; }
+
 .pin:focus-visible, .tool:focus-visible, .brand:focus-visible, #next:focus-visible {
   outline: 3px solid white;
   outline-offset: 5px;
@@ -134,55 +140,12 @@ h2:focus, h3:focus { outline: 0; }
 .pin:focus-visible::before, .pin:hover::before { background: #ffe193; }
 .pin:active { transform: translateY(2px); }
 
-/* Un solo factor de escala para el mapa y sus puntos, del 100 % al 120 %. */
-@media (min-width: 960px), (min-width: 701px) and (orientation: landscape) and (pointer: fine) {
-  body {
-    min-height: 100dvh;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    place-items: center;
-  }
-  .game {
-    --map-width: clamp(1672px, min(100vw, 200dvh), 1672px * 1.2);
-    --map-height: calc(var(--map-width) * 941 / 1672);
-    --header-height: 0px;
-    --extra-height: 0px;
-    width: min(100%, var(--map-width));
-    max-height: calc(var(--header-height) + var(--map-height) + var(--extra-height));
-    box-shadow: 0 0 0 3px #694361, 0 14px 44px #170d2380;
-  }
-  .scene {
-    --crop-x: max(0px, (var(--map-width) - 100vw) / 2);
-    --available: calc(100dvh - var(--header-height));
-    --crop-y: clamp(0px, (var(--map-height) - var(--available)) / 2, var(--map-height) * .15 - 76px);
-    width: var(--map-width);
-    height: var(--map-height);
-    inset: calc(var(--header-height) - var(--crop-y)) auto auto 50%;
-    transform: translateX(-50%);
-  }
-  .world { height: auto; }
-  .pin {
-    left: clamp(var(--crop-x) + 120px, var(--x), 100% - var(--crop-x) - 108px);
-    top: clamp(var(--crop-y) + 78px, var(--y), var(--crop-y) + var(--available) * .72);
-  }
-  .pin[href="#viajes"] {
-    --x: 72%;
-    left: min(var(--x), 100% - var(--crop-x) - 305px);
-  }
-  .pin[href="#voluntariado"] { top: min(58%, var(--crop-y) + var(--available) * .64); }
-}
-@media (min-width: 960px) and (max-width: 1199px),
-       (min-width: 701px) and (max-width: 959px) and (orientation: landscape) and (pointer: fine) {
-  .pin[href="#logros"] { left: max(var(--x), var(--crop-x) + 320px); }
-  .pin[href="#viajes"] { left: min(var(--x), 100% - var(--crop-x) - 213px); }
-}
-
 /* Cabecera flotante */
 .hud, .actions, .panel-top, .tools, .search, .controls, .profile-links, .back {
   display: flex;
   align-items: center;
 }
-.hud { justify-content: space-between; gap: 14px; pointer-events: none; }
+.hud { z-index: 3; justify-content: space-between; gap: 14px; pointer-events: none; }
 .hud a, .hud button { pointer-events: auto; }
 .brand { padding: 11px 19px 14px 15px; gap: 13px; }
 .brand img { width: 46px; height: 46px; }
@@ -206,10 +169,11 @@ h2:focus, h3:focus { outline: 0; }
   filter: drop-shadow(0 5px #26133088);
 }
 .dialog {
+  z-index: 3;
   grid-row: 3;
   justify-self: center;
   position: relative;
-  width: clamp(940px, 68vw, 1210px);
+  width: min(100%, clamp(760px, 68vw, 1120px));
   min-height: clamp(110px, 14dvh, 138px);
   padding: 28px calc(var(--cat) * .78 + 52px) 18px 34px;
   display: flex;
@@ -265,7 +229,8 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
 
 /* Al abrir un panel, el gato y los controles se mantienen accesibles. */
 .overlay {
-  grid-row: 2;
+  grid-area: 2 / 1;
+  z-index: 2;
   display: grid;
   min-height: 0;
   grid-template-rows: minmax(0, 1fr);
@@ -276,6 +241,7 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
   content: "";
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background: #22162e88;
   backdrop-filter: blur(3px);
   z-index: -1;
@@ -432,7 +398,6 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
 .controls button { width: 46px; }
 .controls svg { width: 18px; height: 18px; }
 
-.pin[href="#viajes"]::after { right: 12%; }
 
 @media (max-width: 1199px), (max-height: 680px) {
   #buscador span { display: none; }
@@ -441,13 +406,11 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
   .brand img { width: 38px; height: 38px; }
   .brand h1 { font-size: 22px; }
   .brand p { font-size: 12px; }
-  .dialog { width: min(92vw, 890px); }
+  .dialog { width: min(100%, 890px); }
   .pin { padding: 7px 12px 10px; gap: 8px; font-size: 16px; }
 }
 @media (max-width: 930px) {
   .brand p { display: none; }
-  .pin[href="#logros"] { --x: 41%; }
-  .pin[href="#viajes"] { --x: 68%; }
   .entry h3 { font-size: 20px; }
   #speech { font-size: 15px; }
   .dialog { padding-left: 22px; }
@@ -511,8 +474,6 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
 
 @media (max-height: 660px) {
   :root { --bottom: 14px; --margin: 14px; --cat: 110px; }
-  .pin[href="#viajes"] { --y: 16%; }
-  .pin[href="#logros"] { --y: 16%; }
   .dialog { min-height: 90px; padding-block: 19px 10px; }
   #speech { font-size: 14px; line-height: 1.38; }
   #speaker { font-size: 14px; padding: 6px 12px 8px; top: -20px; }
@@ -534,12 +495,6 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
   .tool, #sonido, #buscador { width: 38px; height: 38px; }
   .actions { gap: 12px; }
   .pin { font-size: 13px; min-height: 35px; padding: 5px 9px 8px; }
-  .pin[href="#logros"] { --y: 17%; }
-  .pin[href="#viajes"] { --y: 17%; --x: 69%; }
-  .pin[href="#eventos"] { --y: 40%; }
-  .pin[href="#proyectos"] { --y: 35%; }
-  .pin[href="#voluntariado"] { --y: 59%; }
-  .pin[href="#sobre-mi"] { --y: 63%; }
   .dialog { width: min(94vw, 810px); min-height: 66px; padding: 15px 119px 10px 16px; }
   #speech { font-size: 12px; white-space: normal; }
   .companion { bottom: -6px; right: -5px; }
@@ -563,79 +518,27 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
   .heart, #next::after { animation: none; }
 }
 
-/* Cuando la pantalla supera la imagen original, la cabecera sale del paisaje. */
-@media (min-width: 1673px), (min-width: 960px) and (min-height: 942px) {
-  body {
-    background: url("imagenes/estrellas.svg") center,
-      radial-gradient(ellipse at center, #55355d, #261a33 85%);
+/* En pantallas estrechas, el icono y el botón con texto son partes del mismo enlace. */
+@media (max-width: 700px), (max-aspect-ratio: 1/1) and (max-width: 959px),
+       (max-height: 540px) and (orientation: landscape) {
+  .stage {
+    --row: 42px;
+    --gap: 10px;
+    --legend-gap: 12px;
+    --legend-space: calc(var(--row) * 3 + var(--gap) * 2 + var(--legend-gap));
+    padding-bottom: var(--legend-space);
+    margin-bottom: 26px;
   }
-  .game {
-    --header-height: clamp(68px, 8dvh, 88px);
-    --extra-height: 216px;
-    padding-top: 0;
-    background: #34213f;
-  }
-  .hud {
-    height: var(--header-height);
-    margin-inline: calc(-1 * var(--margin));
-    padding-inline: var(--margin);
-    background: #34213f;
-    border-bottom: 3px solid #e4a371;
-  }
-  .brand { background: none; box-shadow: none; padding: 0; filter: none; }
-  .brand::before, #buscador span { display: none; }
-  #buscador { width: 46px; padding-inline: 0; }
-}
-
-/* En vertical el mapa y la leyenda ocupan la fila entre cabecera y diálogo. */
-@media (max-aspect-ratio: 1/1) and (max-width: 959px), (max-width: 560px) and (min-height: 420px) {
-  :root {
-    --row: clamp(42px, 6.3dvh, 62px);
-    --gap: clamp(11px, 1.7dvh, 19px);
-    --legend: calc(3 * var(--row) + 2 * var(--gap));
-    --cat: clamp(92px, min(27vw, 14dvh), 112px);
-  }
-  .game { background: #34213f; }
-  .brand { background: none; box-shadow: none; padding: 0; filter: none; }
-  .brand::before { display: none; }
-  .brand img { width: clamp(32px, 9vw, 46px); height: clamp(32px, 9vw, 46px); }
-  .brand h1 { font-size: clamp(17px, 5vw, 26px); }
-  .brand p { display: block; font-size: clamp(11px, 2.85vw, 14px); }
-  .scene, .overlay { grid-column: 1; grid-row: 2; }
-  .scene {
-    position: relative;
-    inset: auto;
-    width: auto;
-    height: auto;
-    margin: var(--margin) calc(-1 * var(--margin)) 39px;
-    transform: none;
-    border-top: 3px solid #e4a371;
-    --land: min(100% - var(--legend), 104vw);
-  }
-  .world {
-    top: 0;
-    left: -9%;
-    width: 118%;
-    height: calc(var(--land) + 22px);
-    max-height: 100%;
-  }
-  .scene::after {
-    height: calc(var(--land) + 22px);
-    background: linear-gradient(transparent 76%, #34213f 100%);
-  }
-}
-
-/* El marcador y su botón en la leyenda son partes de un único enlace. */
-@media (max-aspect-ratio: 1/1) and (max-width: 959px), (max-width: 560px) and (min-height: 420px),
-       (min-width: 960px) and (min-height: 1380px),
-       (min-width: 960px) and (max-width: 1672px) and (min-height: 1200px) {
   .map {
+    left: 50%;
+    translate: -50% 0;
+    width: 100cqw;
+    height: auto;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(3, var(--row));
+    grid-auto-rows: var(--row);
     gap: var(--gap);
-    align-content: end;
-    padding-inline: calc(var(--margin) + 2px);
+    padding: calc(var(--scene-width) / var(--map-ratio) + var(--legend-gap)) 3px 0;
   }
   .pin, .pin:hover, .pin:focus-visible, .pin:active {
     position: static;
@@ -644,124 +547,60 @@ noscript { position: absolute; inset: 40% 8% auto; padding: 24px; background: va
     filter: none;
     justify-content: flex-start;
     white-space: normal;
-    padding: 4px 7px 7px 10px;
+    padding: 4px 8px 6px;
+    font-size: clamp(12px, 3.5vw, 17px);
+    min-height: var(--row);
     background: var(--cream);
     box-shadow: inset 0 3px #fffbe7, inset 0 -4px #e5a762, inset 3px 0 #f5c882, inset -3px 0 #f5c882,
-      0 3px #271632, 0 -3px #271632, 3px 0 #271632, -3px 0 #271632;
-    font-size: clamp(12px, 3.46vw, 18px);
-    gap: 7px;
-    text-align: left;
-    line-height: 1.16;
+      0 3px var(--ink), 0 -3px var(--ink), 3px 0 var(--ink), -3px 0 var(--ink);
   }
   .pin::before, .pin::after { display: none; }
-  .pin svg { width: clamp(20px, 6vw, 32px); height: clamp(20px, 6vw, 32px); }
-  .pin[href="#logros"] { --x: 43%; --pos: .19; }
-  .pin[href="#viajes"] { --x: 87%; --pos: .18; }
-  .pin[href="#proyectos"] { --x: 15%; --pos: .36; }
-  .pin[href="#eventos"] { --x: 79%; --pos: .45; }
-  .pin[href="#voluntariado"] { --x: 14%; --pos: .65; }
-  .pin[href="#sobre-mi"] { --x: 52%; --pos: .71; }
   .marker {
     position: absolute;
     display: grid;
     place-items: center;
-    left: var(--x);
-    top: max(clamp(41px, 11vw, 59px), calc(var(--pos) * var(--land)));
-    translate: -50% -100%;
-    width: clamp(36px, 10vw, 54px);
-    height: clamp(36px, 10vw, 54px);
+    left: calc((100% - var(--scene-width)) / 2 + var(--scene-width) * var(--x));
+    top: calc(var(--scene-width) / var(--map-ratio) * var(--y));
+    translate: -50% calc(-100% - 4px);
+    width: clamp(25px, 8vw, 40px);
+    aspect-ratio: 1;
     background: var(--cream);
-    border: 3px solid var(--ink);
-    box-shadow: inset 0 -3px #eda65b;
-    filter: drop-shadow(0 3px #33203666);
-    padding-bottom: 2px;
+    border: 2px solid var(--ink);
+    box-shadow: inset 0 -3px #eda65b, 0 2px #30203966;
   }
   .marker::after {
     content: "";
     position: absolute;
-    bottom: -10px;
-    width: 16px;
-    height: 8px;
+    bottom: -6px;
+    width: 10px;
+    height: 5px;
     background: var(--ink);
-    clip-path: polygon(0 0,100% 0,100% 33%,80% 33%,80% 66%,60% 66%,60% 100%,40% 100%,40% 66%,20% 66%,20% 33%,0 33%);
+    clip-path: polygon(0 0, 100% 0, 70% 65%, 70% 100%, 30% 100%, 30% 65%);
   }
-  .pin:is(:hover, :focus-visible, :active), .pin:is(:hover, :focus-visible, :active) .marker { background: var(--gold); }
   .marker svg { width: 72%; height: 72%; }
-  .overlay { padding-bottom: 44px; }
+  .pin:is(:hover, :focus-visible, :active), .pin:is(:hover, :focus-visible, :active) .marker { background: var(--gold); }
 }
-
-/* En monitores altos, la leyenda aprovecha el espacio bajo el paisaje. */
-@media (min-width: 960px) and (min-height: 1380px),
-       (min-width: 960px) and (max-width: 1672px) and (min-height: 1200px) {
-  .game {
-    --row: 60px;
-    --gap: 18px;
-    --legend: calc(var(--row) + 24px);
-    --footer: 222px;
-    --extra-height: calc(var(--legend) + var(--footer));
-  }
-  .scene {
-    --land: var(--map-height);
-    --legend-end: min(var(--available) - var(--footer), var(--land) + var(--legend));
-  }
-  .scene::after {
-    background: linear-gradient(transparent 76%, #34213f min(100%, var(--legend-end)));
+@media (max-height: 540px) and (orientation: landscape) {
+  .stage {
+    --row: 38px;
+    --gap: 7px;
+    --side-width: clamp(187px, 31vw, 232px);
+    padding: 0 var(--side-width) 0 0;
+    margin-block: 6px 20px;
   }
   .map {
-    height: var(--legend-end);
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-template-rows: var(--row);
-    padding-inline: calc(var(--crop-x) + var(--margin));
+    left: 0;
+    translate: none;
+    width: calc(var(--scene-width) + var(--side-width));
+    height: 100%;
+    align-content: center;
+    padding: 0 3px 0 calc(var(--scene-width) + 12px);
   }
-  .pin, .pin:hover, .pin:focus-visible, .pin:active {
-    justify-content: center;
-    gap: 12px;
-    padding-inline: 10px;
-  }
-  .marker {
-    left: clamp(var(--crop-x) + 52px, var(--x), 100% - var(--crop-x) - 52px);
-  }
-  .pin[href="#logros"] { --x: 44%; --pos: .145; }
-  .pin[href="#viajes"] { --x: 82%; --pos: .09; }
-  .pin[href="#proyectos"] { --x: 19%; --pos: .31; }
-  .pin[href="#eventos"] { --x: 74.5%; --pos: .34; }
-  .pin[href="#voluntariado"] { --x: 19%; --pos: .58; }
-  .pin[href="#sobre-mi"] { --x: 51.5%; --pos: .65; }
-  .dialog { width: 100%; }
-  .companion { width: 176px; }
+  .pin, .pin:hover, .pin:focus-visible, .pin:active { font-size: 11px; padding-inline: 4px; gap: 3px; }
+  .pin > svg { width: 15px; height: 15px; }
+  .marker { left: calc(var(--scene-width) * var(--x)); width: 24px; }
 }
-@media (min-width: 960px) and (max-width: 1499px) and (min-height: 1200px) {
-  .game { --legend: calc(2 * var(--row) + var(--gap) + 24px); }
-  .map {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(2, var(--row));
-  }
-}
-@media (max-width: 360px) and (orientation: portrait) {
-  .brand p { display: none; }
-  .pin { padding-inline: 6px; gap: 4px; }
-  .pin svg { width: 18px; height: 18px; }
-}
-
-@media (min-width: 561px) and (max-width: 789px) and (orientation: landscape) {
-  .brand { gap: 5px; padding: 5px 8px 8px; }
-  .brand img { width: 26px; height: 26px; }
-  .brand h1 { font-size: 15px; }
-  .pin { font-size: 13px; padding-inline: 8px; gap: 5px; }
-  .pin[href="#logros"] { --x: 39%; }
-  .pin[href="#viajes"] { --x: 66%; }
-  .companion { width: min(110px, var(--cat)); }
-}
-@media (max-width: 620px) and (orientation: landscape) {
-  .pin { font-size: 12px; padding-inline: 6px; }
-  .pin[href="#logros"] { --x: 37%; }
-  .pin[href="#viajes"] { --x: 64%; }
-}
-@media (max-height: 500px) and (orientation: portrait) {
-  .game { --row: 36px; --gap: 9px; --cat: 80px; }
-  .scene { margin-block: 8px 28px; }
-  .map .pin { min-height: 36px; font-size: 12px; padding-block: 2px 5px; }
-  .marker { width: 31px; height: 31px; top: calc(19px + var(--pos) * (var(--land) - 20px)); }
-  .marker::after { height: 5px; bottom: -6px; }
-  .overlay { padding-bottom: 29px; }
+@media (max-height: 525px) and (orientation: portrait) {
+  .stage { --row: 36px; --gap: 7px; margin-block: 8px 25px; }
+  .marker { width: 22px; }
 }

@@ -6,8 +6,8 @@
 
 const guia = {
   mapa: [
-    "¡Miau! Te doy la bienvenida al mundo de Sofia.\nElige un destino para explorar su portafolio.",
-    "Este mapa se inspira en Áncash, Perú. ¡Entra al taller para conocer los proyectos de Sofia!",
+    "¡Miau! Bienvenidos a la bahía de Chimbote.\nElige un lugar del mapa y te acompaño a explorarlo.",
+    "Desde aquí ya se ve Isla Blanca. Si quieres conocer los proyectos de Sofia, te espero en el taller de la playa.",
     "¿Buscas algo en especial? Usa la lupa para encontrar una ficha en cualquier destino."
   ],
   buscar: "Escribe un nombre, una tecnología o un lugar. ¡Buscaré en los seis destinos!",
@@ -68,7 +68,7 @@ const catalogo = {
     ["Ganadora de Incuba UNS", "Emprendimiento · 2025", "Reconocimiento de Incuba UNS. Se puede añadir aquí el proyecto y la constancia.", [], "¡Un logro en Incuba UNS! Quedan por añadir los detalles del proyecto y su constancia."],
     ["Subvención de movilidad académica", "UNS · 2026", "Subvención de S/ 17 000 para realizar la pasantía de investigación de 30 días en la UC3M.", [], "Esta subvención ayudó a Sofia a investigar en Madrid. ¡Visita Proyectos para conocer su investigación en la UC3M!"]
   ]],
-  eventos: ["Eventos", "¡Llegamos a la plaza! Aquí puedes abrir un evento y recorrer sus fotos cuando la galería esté lista.", [
+  eventos: ["Eventos", "¡Llegamos a la carpa! Aquí puedes abrir un evento y recorrer sus fotos cuando la galería esté lista.", [
     ["Ceremonia de egreso · Promoción 2022", "UNS · 15 de enero de 2027 · Programada", "Representante de la promoción en la coordinación del auditorio y los ensayos.", [], "Apunta la fecha en el calendario. La ceremonia está programada para enero de 2027."],
     ["Experiencias de internacionalización UNS", "Seminario · 2026", "Exposición sobre la investigación realizada en la Universidad Carlos III de Madrid.", [], "De Madrid a la UNS. Aquí Sofia compartió lo que investigó durante su pasantía."],
     ["AI Applicator Sprint", "Bootcamp virtual · Octubre de 2026", "Participación en la organización del bootcamp.", [], "¡Un bootcamp desde casa! Sofia ayudó a organizar este encuentro virtual."],
@@ -87,7 +87,7 @@ const catalogo = {
     ["CADE Universitario 2025", "Liderazgo estudiantil", "Delegada seleccionada. Codiseñó una propuesta de automatización electoral por WhatsApp.", [], "Sofia fue delegada en esta edición de CADE y ayudó a diseñar una propuesta electoral."],
     ["Talleres GDG y meetups", "Comunidad tecnológica · Chimbote", "Asistencia a talleres de Google Developer Groups y encuentros de tecnología.", [], "También hay encuentros de tecnología en Chimbote. ¡Vamos a conocerlos!"]
   ]],
-  voluntariado: ["Voluntariados", "Pasa al jardín comunitario. Aquí están las iniciativas de mentoría, voluntariado y representación de Sofia.", [
+  voluntariado: ["Voluntariados", "Junto a las plantas de la playa encontrarás las iniciativas de mentoría, voluntariado y representación de Sofia.", [
     ["Talento Guía", "PRONABEC · Mentoría", "Acompañamiento y mentoría a becarios.", [], "A veces hace falta una guía. En esta iniciativa, Sofia acompañó a otros becarios."],
     ["Voluntariado EsSalud", "Acompañamiento socioemocional", "Participación en actividades de apoyo socioemocional.", [], "Este rincón del jardín está dedicado al acompañamiento socioemocional."],
     ["Defensoría Universitaria", "UNS · Comunidad estudiantil", "Charlas sobre derechos y deberes estudiantiles.", [], "¿Conoces tus derechos y deberes como estudiante? Ese fue el tema de estas charlas."],
@@ -96,16 +96,16 @@ const catalogo = {
     ["Representación estudiantil", "Consejo de Facultad de Ingeniería · UNS", "Representa a más de 300 estudiantes desde enero de 2026.", [], "Más de 300 estudiantes tienen voz a través de esta representación en el Consejo de Facultad."],
     ["Iniciativa ASME UNS", "Liderazgo estudiantil", "Impulsó la sección estudiantil como Chair y preparó estatuto, padrón, expediente y plan. Reconocimiento interno pendiente.", [], "La iniciativa ya tiene un plan. El reconocimiento interno todavía está pendiente."]
   ]],
-  viajes: ["Viajes", "¡Próxima parada! Elige un destino para recorrer los álbumes de Perú y España.", [
+  viajes: ["Viajes", "¡Sube al velero! Elige un destino para recorrer los álbumes de Perú y España.", [
     ["Arequipa", "Perú · Junio de 2026", "En Arequipa, Sofia presentó Conduce+ con su equipo en la final del Innovation Challenge.", fotosViajes.arequipa, "¡Llegamos a Arequipa! Aquí se disputó la final del reto de conducción segura."],
     ["Cusco", "Perú · Agosto de 2026", "Viaje a Cusco para participar en PERUMEC como embajadora de la UNS y competir en el hackathon con KUNTUR.", fotosViajes.cusco, "¡Estamos en Cusco! En Eventos también puedes ver la foto de PERUMEC."],
-    ["Áncash", "Perú", "Áncash es la región que inspira el paisaje de este mapa, desde sus nevados hasta los caminos entre los pueblos.", fotosViajes.ancash, "¿Reconoces esas montañas? ¡Este rincón del álbum inspiró nuestro mapa!"],
+    ["Áncash", "Perú", "Áncash es la región de la bahía de Chimbote, que inspiró el paisaje de este mapa.", fotosViajes.ancash, "¡Volvimos a Áncash! Desde la playa del mapa podemos ver Isla Blanca."],
     ["Trujillo", "Perú · Abril de 2026", "Visita a Trujillo para asistir a la segunda edición de Despega Norte en la Cámara de Comercio de La Libertad.", fotosViajes.trujillo, "¡Parada en Trujillo! Aquí Sofia asistió a Despega Norte."],
     ["Madrid", "España · Octubre–noviembre de 2026", "Recuerdos de la estancia en Madrid y del campus de Colmenarejo de la Universidad Carlos III de Madrid.", fotosViajes.madrid, "¡Llegamos a Madrid! En Proyectos encontrarás la investigación de Sofia en la UC3M."],
     ["Valencia", "España · 1 de noviembre de 2026", "Visita a Valencia el 1 de noviembre, durante la estancia de Sofia en España.", fotosViajes.valencia, "¡Siguiente parada, Valencia! Aquí empieza la bitácora de noviembre."],
     ["Toledo", "España · 23 de octubre de 2026", "Visita a Toledo el 23 de octubre, antes del viaje a Valencia.", fotosViajes.toledo, "¡Bienvenidos a Toledo! Esta fue la parada de octubre en la ruta por España."]
   ]],
-  "sobre-mi": ["Sobre mí", "Estás en casa. Aquí puedes conocer a Sofia y a Soldado.", [
+  "sobre-mi": ["Sobre mí", "¡Te esperaba en el arco de El Dorado! Aquí puedes conocer a Sofia y a Soldado.", [
     ["Sofia Sharon Flores García", "Product Owner · UX/UI · Full-stack", "Formación en Ingeniería de Sistemas e Informática en la UNS. Me gusta unir diseño, código e investigación y explorar formas de hacer más inclusiva la tecnología.", [], "¡Te presento a Sofia! Aquí encontrarás también sus perfiles de LinkedIn y GitHub."],
     ["Soldado", "Un rincón personal", "Aquí irán las fotos y recuerdos de Soldado.", [{ "file": "soldado-principal.jpg", "position": "50% 42%", "alt": "Primer plano de Soldado, un perrito de pelo claro y rizado." }], "¡Este es Soldado! Acércate a la foto para conocerlo mejor."]
   ]]

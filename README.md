@@ -1,27 +1,25 @@
 # Portafolio de Sofia Sharon Flores García
 
-Abre [index.html](index.html) con doble clic. El mapa de Áncash, los diálogos del gatito, el buscador y las galerías funcionan desde el disco con JavaScript activado. No se necesitan instalaciones, servidor, compilación, claves ni conexión a internet. Solo los enlaces a LinkedIn y GitHub llevan a otros sitios.
+Abre [index.html](index.html) con doble clic. El mapa de la bahía de Chimbote, los diálogos del gatito, el buscador y las galerías funcionan desde el disco con JavaScript activado. No se necesitan instalaciones, servidor, compilación, claves ni conexión a internet. Solo los enlaces a LinkedIn y GitHub llevan a otros sitios.
 
 ## Recorrer el mapa
 
-Elige un punto del mapa. En vertical también puedes tocar su nombre debajo del paisaje. La lupa de la cabecera busca en las 63 fichas y el campo de cada destino filtra solo su lista. El buscador admite varias palabras y omite tildes y mayúsculas.
+Elige un punto del mapa. En pantallas estrechas también puedes tocar su nombre debajo del paisaje. La lupa de la cabecera busca en las 63 fichas y el campo de cada destino filtra solo su lista. El buscador admite varias palabras y omite tildes y mayúsculas.
 
-| Destino | Fichas | Fragmento |
-| --- | ---: | --- |
-| Proyectos | 24 | `#proyectos` |
-| Logros | 6 | `#logros` |
-| Eventos | 17 | `#eventos` |
-| Voluntariados | 7 | `#voluntariado` |
-| Viajes | 7 | `#viajes` |
-| Sobre mí | 2 | `#sobre-mi` |
+| Destino | Punto del mapa | Fichas | Fragmento |
+| --- | --- | ---: | --- |
+| Proyectos | Taller en la arena | 24 | `#proyectos` |
+| Logros | Mirador en las rocas de la izquierda | 6 | `#logros` |
+| Eventos | Carpa en la playa | 17 | `#eventos` |
+| Voluntariados | Vegetación entre estacas | 7 | `#voluntariado` |
+| Viajes | Velero en la bahía | 7 | `#viajes` |
+| Sobre mí | Arco de El Dorado | 2 | `#sobre-mi` |
 
 - Las flechas de la galería o las teclas ← y → cambian de foto. La miniatura se recorta al marco. Pulsa la foto para verla completa. El visor indica las dimensiones en píxeles. Con **Tamaño original** puedes recorrer la imagen a escala 1:1. Pulsa **Ajustar foto** para verla completa y **×** o **Esc** para cerrar el visor.
 - La flecha bajo el diálogo muestra otro mensaje del gatito. El altavoz activa o silencia los efectos de navegación, desactivados al iniciar.
 - Usa **Atrás** para recuperar la lista filtrada, **Esc** para salir de la vista actual y la **×** o el nombre de Sofia para volver al mapa.
 
-En escritorio, el mapa parte de 1672 × 941 px y puede crecer hasta el 120 % (aproximadamente 2006 × 1129 px), siempre en la misma proporción. Las ventanas pequeñas recortan los bordes sin ocultar los destinos.
-
-Cuando la ventana supera el tamaño original, la flor, el nombre y los controles pasan a una franja morada encima del paisaje. Si hay suficiente altura, los seis iconos del mapa se acompañan de botones debajo, como en móvil. Los márgenes usan el fondo de [estrellas pixeladas](imagenes/estrellas.svg). La flor de la cabecera y de la pestaña usa [imagenes/flor.svg](imagenes/flor.svg).
+El mapa de 1672 × 941 px se ajusta al espacio entre la cabecera y el diálogo de Capuchino, con un ancho máximo de 2006 px. Los seis marcadores usan coordenadas relativas a la ilustración, que puedes ajustar en `estilos.css`.
 
 ### Enlaces a fichas
 
@@ -66,7 +64,7 @@ Fuera de Viajes, cada galería muestra al menos tres posiciones y crece si agreg
 - [index.html](index.html) contiene el mapa, los iconos y las plantillas de las listas y galerías.
 - [estilos.css](estilos.css) controla el diseño para escritorio y móvil. La tipografía pixelada local está en `sierra-pixel.woff`.
 - [portfolio.js](portfolio.js) controla las rutas, la búsqueda, el historial, la galería, el diálogo y los efectos de sonido locales.
-- [imagenes/](imagenes/) contiene `mapa-pixel.png`, `gato-pixel.png`, `flor.svg` y las fotografías.
+- [imagenes/](imagenes/) contiene `bahia-chimbote-pixel.png`, `gato-pixel.png`, `flor.svg` y las fotografías.
 
 ## Configurar Vercel
 
