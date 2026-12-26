@@ -6,6 +6,9 @@ const content = $("#body");
 const section = $("#section");
 const map = $(".map");
 const sound = $("#sonido");
+const gameSound = $("#game-sound");
+gameSound.append(sound.querySelector("svg").cloneNode(true));
+gameSound.title = sound.title;
 const next = $("#next");
 const pageTitle = document.title;
 
@@ -23,7 +26,7 @@ let changePhoto;
 let pendingList;
 
 // Efectos cortos sintetizados solo después de pulsar el altavoz.
-if (!window.AudioContext) sound.hidden = true;
+if (!window.AudioContext) sound.hidden = gameSound.hidden = true;
 function chime(notes) {
   if (sound.getAttribute("aria-pressed") !== "true") return;
   notes.forEach((frequency, index) => {
@@ -40,14 +43,16 @@ function chime(notes) {
   });
 }
 
-sound.onclick = () => {
+gameSound.onclick = sound.onclick = () => {
   const on = sound.getAttribute("aria-pressed") !== "true";
   if (on) {
     audio ??= new AudioContext();
     audio.resume();
   }
-  sound.setAttribute("aria-pressed", String(on));
-  sound.title = on ? "Desactivar sonidos" : "Activar sonidos";
+  for (const control of [sound, gameSound]) {
+    control.setAttribute("aria-pressed", String(on));
+    control.title = on ? "Desactivar sonidos" : "Activar sonidos";
+  }
   chime([523, 659, 784]);
 };
 
@@ -375,7 +380,8 @@ function readRoute() {
   } else {
     content.replaceChildren();
     dialogue(guia.mapa);
-    returnFocus?.focus({ preventScroll: true });
+    if (key === "mapa") returnFocus?.focus({ preventScroll: true });
+    returnFocus = null;
     chime([659, 523]);
   }
   pendingList = null;

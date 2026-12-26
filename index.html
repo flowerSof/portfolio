@@ -10,8 +10,11 @@
     content="Explora la bahía de Chimbote con Capuchino y descubre los proyectos, logros, eventos, voluntariados y viajes de Sofia Sharon Flores García.">
   <link rel="icon" type="image/svg+xml" sizes="any" href="imagenes/flor.svg">
   <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="juegos.css">
   <script defer src="catalogo-pixel.js"></script>
   <script defer src="portfolio.js"></script>
+  <script defer src="arte-floral.js"></script>
+  <script defer src="juegos.js"></script>
 </head>
 
 <body>
@@ -77,9 +80,21 @@
     <symbol id="flecha" viewBox="0 0 12 12">
       <path fill="currentColor" d="M3 0h3v2h2v2h2v4H8v2H6v2H3V9h2V7h2V5H5V3H3z" />
     </symbol>
+    <symbol id="mando" viewBox="0 0 24 16">
+      <path fill="currentColor" fill-rule="evenodd" d="M4 1h16v1h1v2h1v3h1v4h1v3h-1v1h-4v-1h-2v-2H7v2H5v1H1v-1H0v-3h1V7h1V4h1V2h1zm2 3v2H4v2h2v2h2V8h2V6H8V4zm9 3v2h2V7zm3-3v2h2V4z"/>
+    </symbol>
+    <symbol id="candado" viewBox="0 0 16 16">
+      <path fill="currentColor" fill-rule="evenodd" d="M5 0h6v1h1v1h1v5h2v8h-1v1H2v-1H1V7h2V2h1V1h1zm1 2v1H5v4h6V3h-1V2zm1 7v4h2V9z"/>
+    </symbol>
+    <symbol id="brillo" viewBox="0 0 12 12">
+      <path fill="currentColor" d="M5 0h2v3h1v1h1v1h3v2H9v1H8v1H7v3H5V9H4V8H3V7H0V5h3V4h1V3h1z"/>
+    </symbol>
+    <symbol id="bajar" viewBox="0 0 16 16">
+      <path fill="currentColor" d="M6 0h4v6h3v2h-2v2H9v2H7v-2H5V8H3V6h3zM1 11h2v3h10v-3h2v5H1z"/>
+    </symbol>
   </svg>
 
-  <main class="game">
+  <main class="game" id="mapa">
     <header class="hud">
       <a class="brand" href="#mapa" aria-label="Sofia Flores, volver al mapa">
         <img src="imagenes/flor.svg" alt="" width="46" height="46">
@@ -89,6 +104,9 @@
         </div>
       </a>
       <div class="actions">
+        <a class="tool" href="#juegos" id="play-link" aria-label="Ir a la sala de juegos" title="Sala de juegos">
+          <svg aria-hidden="true"><use href="#mando"/></svg><span>Juegos</span>
+        </a>
         <button class="tool" id="sonido" type="button" aria-label="Sonidos del juego" aria-pressed="false"
           title="Activar sonidos">
           <svg viewBox="0 0 18 16" aria-hidden="true" fill="currentColor">
@@ -161,6 +179,103 @@
     </section>
     <noscript>Activa JavaScript para explorar las fichas y sus galerías.</noscript>
   </main>
+
+  <section class="arcade" id="juegos" aria-label="Juegos">
+    <header class="arcade-bar">
+      <div class="arcade-menu">
+        <a class="brand" href="#mapa"><img src="imagenes/flor.svg" alt="" width="32" height="32">Sofia Flores</a>
+        <button type="button" class="frame cat-tip" title="Otro comentario de Capuchino">
+          <span class="cat-name"><svg aria-hidden="true"><use href="#pata"/></svg>Capuchino</span>
+          <span id="comment" aria-live="polite"></span>
+          <svg class="more-tip" aria-hidden="true"><use href="#flecha"/></svg>
+          <img src="imagenes/gato-pixel.png" class="cat" alt="">
+        </button>
+        <div class="actions">
+          <button class="tool" id="game-sound" type="button" aria-label="Sonidos del juego" aria-pressed="false"></button>
+          <a class="tool to-map" href="#mapa"><svg aria-hidden="true"><use href="#flecha"/></svg>Portafolio</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="game-view lobby">
+      <h2 class="game-title" tabindex="-1"><svg aria-hidden="true"><use href="#brillo"/></svg>Sala de juegos<svg aria-hidden="true"><use href="#brillo"/></svg></h2>
+      <div class="cartridges">
+        <a class="cartridge frame" href="#flowerme">
+          <span class="cover bouquet-cover"></span>
+          <div><h3>FlowerMe</h3><p>Crea un ramo y regálalo con una nota.</p></div>
+          <span class="play"><svg aria-hidden="true"><use href="#flecha"/></svg>Jugar</span>
+        </a>
+        <a class="cartridge frame" href="#pares">
+          <span class="cover pairs-cover"></span>
+          <div><h3>Pares de la bahía</h3><p>Encuentra las seis parejas del mar.</p></div>
+          <span class="play"><svg aria-hidden="true"><use href="#flecha"/></svg>Jugar</span>
+        </a>
+        <div class="locked"><svg aria-hidden="true"><use href="#candado"/></svg>Próximamente</div>
+        <div class="locked"><svg aria-hidden="true"><use href="#candado"/></svg>Próximamente</div>
+      </div>
+    </div>
+
+    <section class="game-view florist" hidden aria-labelledby="flower-title">
+      <div class="game-top">
+        <a href="#juegos" class="tool collection"><svg aria-hidden="true"><use href="#flecha"/></svg>Juegos</a>
+        <h2 id="flower-title" class="game-title" tabindex="-1"><img src="imagenes/flor.svg" alt="">FlowerMe</h2>
+      </div>
+      <div class="studio">
+        <div class="worktable">
+          <div class="wood">
+            <canvas id="bouquet" width="1440" height="1392" tabindex="0" aria-label="Mesa del ramo. Arrastra una pieza o muévela con las flechas."></canvas>
+          </div>
+          <div class="table-tools">
+            <button id="undo" type="button">Deshacer</button>
+            <button id="remove" type="button">Quitar pieza</button>
+            <button id="clear" type="button">Vaciar</button>
+          </div>
+        </div>
+
+        <div class="frame workshop">
+          <div id="arrange">
+            <div class="shelves" role="group" aria-label="Partes del ramo"></div>
+            <div class="palette">
+              <button class="page-pieces" type="button" aria-label="Piezas anteriores"><svg aria-hidden="true"><use href="#flecha"/></svg></button>
+              <div class="options" role="group" aria-label="Elige una pieza"></div>
+              <button class="page-pieces" type="button" aria-label="Más piezas"><svg aria-hidden="true"><use href="#flecha"/></svg></button>
+            </div>
+            <div class="choice">
+              <div id="meaning" aria-live="polite"></div>
+              <div class="colors" role="group" aria-label="Color de la pieza seleccionada"></div>
+            </div>
+            <button type="button" id="write-note" class="primary">Nota y descarga <svg aria-hidden="true"><use href="#flecha"/></svg></button>
+          </div>
+          <div id="finish" hidden>
+            <div class="note-actions">
+              <button type="button" class="edit-back"><svg aria-hidden="true"><use href="#flecha"/></svg> Editar ramo</button>
+              <button type="button" id="preview"><svg aria-hidden="true"><use href="#ico-buscar"/></svg> Vista previa</button>
+            </div>
+            <label for="message">Tu nota <small id="characters">0 / 100</small></label>
+            <textarea id="message" rows="3" maxlength="100" placeholder="Escribe algo bonito…"></textarea>
+            <label for="recipient">Para</label>
+            <input id="recipient" type="text" maxlength="32" autocomplete="off" placeholder="Nombre de la persona">
+            <h3>Lo que dice tu ramo</h3>
+            <ul class="meanings"></ul>
+            <label class="include"><input id="include" type="checkbox"> Añadir los significados a la imagen</label>
+            <button class="primary" id="download" type="button"><svg aria-hidden="true"><use href="#bajar"/></svg>Descargar PNG</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-view memory" hidden aria-labelledby="pairs-title">
+      <div class="game-top">
+        <a href="#juegos" class="tool collection"><svg aria-hidden="true"><use href="#flecha"/></svg>Juegos</a>
+        <h2 id="pairs-title" class="game-title" tabindex="-1">Pares de la bahía</h2>
+      </div>
+      <div class="memory-board">
+        <div class="score"><span aria-live="polite" id="score"></span><button type="button" class="primary" id="restart">Reiniciar</button></div>
+        <div class="deck" role="group" aria-label="Cartas de la bahía"></div>
+        <p id="victory" role="status" hidden></p>
+      </div>
+    </section>
+  </section>
 
   <dialog id="viewer" aria-label="Fotografía ampliada">
     <div class="viewer-bar">

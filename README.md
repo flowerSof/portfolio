@@ -29,6 +29,23 @@ Cuando el sitio esté publicado, copia la URL completa del navegador para compar
 
 La [investigación en la UC3M](index.html#proyectos/23) y la [representación de Emprende UNS](index.html#proyectos/24) están en Proyectos. Los enlaces antiguos de España redirigen a las nuevas fichas. El enlace conjunto de Toledo y Valencia abre Toledo. [Valencia](index.html#viajes/6) ya tiene su propio álbum.
 
+## Sala de juegos
+
+Baja desde el mapa o pulsa el mando para abrir la [sala de juegos](index.html#juegos). Cuando el diálogo del mapa sale de la pantalla, Capuchino aparece en la barra superior. Toca su comentario para leer otro. El altavoz controla el sonido de todo el sitio y **Portafolio** vuelve al mapa.
+
+### [FlowerMe](index.html#flowerme)
+
+1. Modifica el ramo de ejemplo o pulsa **Vaciar**. Toca una flor del catálogo para añadirla. Puedes repetir flores, combinar hasta 40 piezas y deshacer los cambios. En el móvil, recorre el catálogo con las flechas o desliza el dedo.
+2. Arrastra una pieza sobre la mesa o selecciónala y usa las flechas del teclado. Los colores se aplican a la pieza seleccionada. Capuchino te cuenta qué simboliza cada flor en el juego.
+3. Elige complementos, adornos, papel y lazo. Pulsa la tarjeta o **Nota y descarga** para escribir hasta 100 caracteres y añadir el nombre de la persona.
+4. **Vista previa** muestra el resultado. Puedes incluir debajo del ramo una lista con los significados, una vez por cada variedad. **Descargar PNG** guarda la imagen en tu dispositivo.
+
+El ramo y la dedicatoria se conservan mientras recorres el sitio. Al recargar la página se reinicia el juego. La imagen se genera en el navegador y no se envía a ningún servidor.
+
+### [Pares de la bahía](index.html#pares)
+
+Destapa dos cartas por intento. Si coinciden quedan descubiertas. Encuentra las seis parejas para completar la partida. **Reiniciar** mezcla las cartas y pone el contador a cero.
+
 ## Agregar fotos a Viajes
 
 Hay cinco espacios por destino en [Arequipa](index.html#viajes/1), [Cusco](index.html#viajes/2), [Áncash](index.html#viajes/3), [Trujillo](index.html#viajes/4), [Madrid](index.html#viajes/5), [Valencia](index.html#viajes/6) y [Toledo](index.html#viajes/7).
@@ -64,6 +81,8 @@ Fuera de Viajes, cada galería muestra al menos tres posiciones y crece si agreg
 - [index.html](index.html) contiene el mapa, los iconos y las plantillas de las listas y galerías.
 - [estilos.css](estilos.css) controla el diseño para escritorio y móvil. La tipografía pixelada local está en `sierra-pixel.woff`.
 - [portfolio.js](portfolio.js) controla las rutas, la búsqueda, el historial, la galería, el diálogo y los efectos de sonido locales.
+- [juegos.js](juegos.js) contiene los dos juegos y el catálogo floral. [arte-floral.js](arte-floral.js) dibuja las piezas, la mesa y la tarjeta. [juegos.css](juegos.css) define la barra, las portadas y los tableros.
+- [imagenes/juegos.png](imagenes/juegos.png) reúne las dos portadas. La mitad superior corresponde a FlowerMe y la inferior a Pares de la bahía.
 - [imagenes/](imagenes/) contiene `bahia-chimbote-pixel.png`, `gato-pixel.png`, `flor.svg` y las fotografías.
 
 ## Configurar Vercel
