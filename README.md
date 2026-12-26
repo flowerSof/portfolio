@@ -11,7 +11,7 @@ Elige un punto del mapa. En pantallas estrechas también puedes tocar su nombre 
 | Proyectos | Taller en la arena | 24 | `#proyectos` |
 | Logros | Mirador en las rocas de la izquierda | 6 | `#logros` |
 | Eventos | Carpa en la playa | 17 | `#eventos` |
-| Voluntariados | Vegetación entre estacas | 7 | `#voluntariado` |
+| Voluntariados | Estacas con cuerdas en la playa | 7 | `#voluntariado` |
 | Viajes | Velero en la bahía | 7 | `#viajes` |
 | Sobre mí | Arco de El Dorado | 2 | `#sobre-mi` |
 

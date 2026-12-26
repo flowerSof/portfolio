@@ -87,9 +87,9 @@ const catalogo = {
     ["CADE Universitario 2025", "Liderazgo estudiantil", "Delegada seleccionada. Codiseñó una propuesta de automatización electoral por WhatsApp.", [], "Sofia fue delegada en esta edición de CADE y ayudó a diseñar una propuesta electoral."],
     ["Talleres GDG y meetups", "Comunidad tecnológica · Chimbote", "Asistencia a talleres de Google Developer Groups y encuentros de tecnología.", [], "También hay encuentros de tecnología en Chimbote. ¡Vamos a conocerlos!"]
   ]],
-  voluntariado: ["Voluntariados", "Junto a las plantas de la playa encontrarás las iniciativas de mentoría, voluntariado y representación de Sofia.", [
+  voluntariado: ["Voluntariados", "En este rincón de la playa encontrarás las iniciativas de mentoría, voluntariado y representación de Sofia.", [
     ["Talento Guía", "PRONABEC · Mentoría", "Acompañamiento y mentoría a becarios.", [], "A veces hace falta una guía. En esta iniciativa, Sofia acompañó a otros becarios."],
-    ["Voluntariado EsSalud", "Acompañamiento socioemocional", "Participación en actividades de apoyo socioemocional.", [], "Este rincón del jardín está dedicado al acompañamiento socioemocional."],
+    ["Voluntariado EsSalud", "Acompañamiento socioemocional", "Participación en actividades de apoyo socioemocional.", [], "En EsSalud, Sofia participó en actividades de acompañamiento socioemocional."],
     ["Defensoría Universitaria", "UNS · Comunidad estudiantil", "Charlas sobre derechos y deberes estudiantiles.", [], "¿Conoces tus derechos y deberes como estudiante? Ese fue el tema de estas charlas."],
     ["Delegación INVCUBA UNS", "Difusión de emprendimiento", "Difusión de programas de emprendimiento para la comunidad universitaria.", [], "Por aquí se difundieron oportunidades para emprender en la universidad."],
     ["Squad QUANTUM", "Laboral Hero · Comunidad", "Lideró iniciativas y talleres sobre IA, análisis de datos y metodologías ágiles.", [], "IA, datos y metodologías ágiles. ¡Hay varios temas por descubrir en estos talleres!"],
