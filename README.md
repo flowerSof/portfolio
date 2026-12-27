@@ -19,7 +19,7 @@ Elige un punto del mapa. En pantallas estrechas también puedes tocar su nombre 
 - La flecha bajo el diálogo muestra otro mensaje del gatito. El altavoz activa o silencia los efectos de navegación, desactivados al iniciar.
 - Usa **Atrás** para recuperar la lista filtrada, **Esc** para salir de la vista actual y la **×** o el nombre de Sofia para volver al mapa.
 
-La ilustración de 1672 × 941 px muestra la costa curva de Chimbote, el rompeolas y el sol a la derecha de Isla Blanca. El mapa se ajusta al espacio entre la cabecera y el diálogo de Capuchino, con un ancho máximo de 2006 px. La función `drawPixelMap` de `portfolio.js` dibuja el paisaje en una cuadrícula de píxeles cuadrados según la escala de la pantalla. Los seis marcadores usan coordenadas relativas a la ilustración, que puedes ajustar en `estilos.css`.
+La ilustración de 1672 × 941 px muestra la costa curva de Chimbote, el rompeolas y el sol a la derecha de Isla Blanca. El mapa se ajusta al espacio entre la cabecera y el diálogo de Capuchino, con un ancho máximo de 2006 px. La función `fitPixelGrid` de `portfolio.js` ajusta la cuadrícula de píxeles cuadrados del mapa y de los juegos a la escala de la pantalla. Los seis marcadores usan coordenadas relativas a la ilustración, que puedes ajustar en `estilos.css`.
 
 ### Enlaces a fichas
 

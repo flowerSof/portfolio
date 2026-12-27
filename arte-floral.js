@@ -344,7 +344,6 @@ const floralArt = (() => {
       sheet.drawImage(sprite(shape,color),x-r,y-r,size,size);
     }
     if (ribbon.shape!=="none") bow(pixels(sheet),colors[ribbon.color],ribbon.shape,92,157,.91);
-    return sheet.canvas;
   }
 
   const font = size => size+'px Sierra, "Segoe UI", sans-serif';
@@ -367,18 +366,29 @@ const floralArt = (() => {
     }
     return lines;
   }
-  function drawNote(ctx,message,name,preview) {
+  // La tarjeta se inclina sobre la misma cuadrícula de 240 × 232 que las flores.
+  // El margen transparente permite girarla sin suavizar el contorno de papel.
+  function stationery() {
+    const note=surface(116,92);
+    note.translate(58,46);
+    note.imageSmoothingEnabled=false;
+    const {box}=pixels(note);
+    box("#692d3680",-49,-36,103,79);
+    box("#803445",-52,-39,104,78);
+    box("#fff5d4",-51,-38,102,75);
+    box("#eab472",-51,35,102,3);
+    box("#f3bb8cdd",-17,-43,34,11);
+    for(let x=-15;x<17;x+=5) box("#fff6c3b0",x,-42,2,9);
+    for(let x=-43;x<43;x+=4) box("#d89c75",x,17,2,1);
+    note.drawImage(sprite("heart","Rosa"),31,-35,14,14);
+    return note.canvas;
+  }
+  const paperNote=stationery();
+  const angle=.114;
+  function drawNoteText(ctx,message,name,preview) {
     ctx.save();
     ctx.translate(1062,1068);
-    ctx.rotate(.114);
-    const {box}=pixels(ctx);
-    box("#692d3680",-294,-214,618,470);
-    box("#803445",-309,-233,618,463);
-    box("#fff5d4",-301,-225,602,447);
-    box("#eab472",-301,209,602,13);
-    box("#f3bb8cca",-102,-258,201,67);
-    for (let i=-86;i<92;i+=32) box("#fff6c3b0",i,-252,12,58);
-    ctx.drawImage(sprite("heart","Rosa"),185,-204,85,85);
+    ctx.rotate(angle);
     let size=43, lines;
     const text=message.trim() || (preview?"Tu mensaje…":"");
     do {
@@ -391,7 +401,6 @@ const floralArt = (() => {
     ctx.fillStyle=message.trim()?"#553147":"#ad7062";
     ctx.textBaseline="middle";
     lines.forEach((line,i)=>ctx.fillText(line,-260,-47+(i-(lines.length-1)/2)*size*1.26,524));
-    for(let x=-260;x<258;x+=21) box("#d89c75",x,103,12,4);
     ctx.fillStyle="#973d56";
     ctx.font=font(34);
     ctx.fillText("Para:",-258,153);
@@ -400,21 +409,7 @@ const floralArt = (() => {
     ctx.restore();
   }
 
-  function paint(canvas,state,message,name,legend=[],preview=true) {
-    const h=1392+(legend.length?114+legend.length*84:0);
-    if(canvas.height!==h) canvas.height=h;
-    const ctx=canvas.getContext("2d");
-    ctx.imageSmoothingEnabled=false;
-    ctx.drawImage(arrange(state),0,0,1440,1392);
-    if (state.items.length || !preview) drawNote(ctx,message,name,preview);
-    else {
-      ctx.fillStyle="#fff4d8";
-      ctx.fillRect(279,356,882,140);
-      ctx.font=font(48);ctx.textAlign="center";ctx.fillStyle=dark;
-      ctx.fillText("Elige tu primera flor",720,445);
-      ctx.textAlign="start";
-    }
-    if (!legend.length) return;
+  function drawLegend(ctx,legend,h) {
     ctx.fillStyle="#fff3d3";
     ctx.fillRect(0,1392,1440,h-1392);
     ctx.font=font(42); ctx.fillStyle="#923652";
@@ -425,6 +420,49 @@ const floralArt = (() => {
       ctx.drawImage(sprite(shape,color),50,y,78,78);
       ctx.fillText(name+" · "+meaning,150,y+52,1228);
     });
+  }
+  // Las flores y el papel comparten celdas enteras. Las letras se trazan en
+  // una cuadrícula más fina para que se lean incluso en pantallas pequeñas.
+  const scaled=surface(240,232);
+  function drawTable(ctx,tableHeight) {
+    const unit=Math.max(1,Math.round(ctx.canvas.width/240));
+    const w=Math.ceil(ctx.canvas.width/unit), h=Math.ceil(tableHeight/unit);
+    if (scaled.canvas.width!==w) scaled.canvas.width=w;
+    if (scaled.canvas.height!==h) scaled.canvas.height=h;
+    scaled.imageSmoothingEnabled=false;
+    scaled.drawImage(sheet.canvas,0,0,w,h);
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(scaled.canvas,0,0,w*unit,h*unit);
+  }
+  function paint(canvas,state,message,name,legend=[],preview=true) {
+    const h=1392+(legend.length?114+legend.length*84:0);
+    const ctx=preview ? canvas.getContext("2d") : surface(480,h/3);
+    const hasNote=state.items.length || !preview;
+    arrange(state);
+    if(hasNote) {
+      sheet.save();
+      sheet.translate(177,178);
+      sheet.rotate(angle);
+      sheet.drawImage(paperNote,-58,-46);
+      sheet.restore();
+    }
+    drawTable(ctx,preview ? canvas.height : 464);
+    ctx.save();
+    ctx.scale(ctx.canvas.width/1440,ctx.canvas.height/h);
+    if (hasNote) drawNoteText(ctx,message,name,preview);
+    else {
+      ctx.fillStyle="#fff4d8";
+      ctx.fillRect(279,356,882,140);
+      ctx.font=font(48);ctx.textAlign="center";ctx.fillStyle=dark;
+      ctx.fillText("Elige tu primera flor",720,445);
+    }
+    if (legend.length) drawLegend(ctx,legend,h);
+    ctx.restore();
+    if(preview) return;
+    canvas.height=h;
+    const output=canvas.getContext("2d");
+    output.imageSmoothingEnabled=false;
+    output.drawImage(ctx.canvas,0,0,canvas.width,canvas.height);
   }
   return {sprite,colors,paint};
 })();

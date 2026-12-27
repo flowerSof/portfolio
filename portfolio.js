@@ -12,33 +12,39 @@ gameSound.title = sound.title;
 const next = $("#next");
 const pageTitle = document.title;
 
-// El mapa se compone en una cuadrícula y se amplía por un factor entero.
-// Si sobra una fracción de celda, solo se recorta en los bordes exteriores.
-function drawPixelMap(image, grid) {
+// Cada celda ocupa un número entero de píxeles físicos, incluso con zoom.
+// El marco recorta la última fila o columna si el espacio no es múltiplo del paso.
+function fitPixelGrid(grid, bounds, columns) {
+  const ratio = window.devicePixelRatio || 1;
+  const step = Math.max(1, Math.round(bounds.width * ratio / columns));
+  const scale = step / ratio;
+  const offset = px => Math.round(Math.round(px) * ratio) / ratio - Math.round(px);
+  const x = offset(bounds.left);
+  const y = offset(bounds.top);
+  const width = Math.ceil((bounds.width - x) / scale);
+  const height = Math.ceil((bounds.height - y) / scale);
+  if (grid.width !== width) grid.width = width;
+  if (grid.height !== height) grid.height = height;
+  grid.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+}
+
+function drawPixelImage(image, grid, columns, row = 0, rows = 1) {
   const cells = grid.getContext("2d");
   if (!cells) return;
-
+  const frame = grid.parentElement;
   function render() {
-    const bounds = image.getBoundingClientRect();
+    const bounds = frame.getBoundingClientRect();
     if (!bounds.width || !bounds.height || !image.naturalWidth) return;
-    const ratio = window.devicePixelRatio || 1;
-    const step = Math.max(1, Math.round(bounds.width * ratio / 400));
-    const scale = step / ratio;
-    // Alinea el inicio de la cuadrícula también con escalas fraccionarias.
-    const offset = px => Math.round(Math.round(px) * ratio) / ratio - Math.round(px);
-    const x = offset(bounds.left);
-    const y = offset(bounds.top);
-    grid.width = Math.ceil((bounds.width - x) / scale);
-    grid.height = Math.ceil((bounds.height - y) / scale);
+    fitPixelGrid(grid, bounds, columns);
+    const h = image.naturalHeight / rows;
     cells.imageSmoothingEnabled = false;
-    cells.drawImage(image, 0, 0, grid.width, grid.height);
-    grid.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    cells.drawImage(image, 0, row * h, image.naturalWidth, h, 0, 0, grid.width, grid.height);
   }
   if (!image.complete) image.addEventListener("load", render, {once: true});
-  new ResizeObserver(render).observe(image);
+  new ResizeObserver(render).observe(frame);
   window.addEventListener("resize", render);
 }
-drawPixelMap($(".world"), $(".pixel-map"));
+drawPixelImage($(".world"), $(".pixel-map"), 400);
 
 // En vertical, el punto del mapa y su nombre en la leyenda son el mismo enlace.
 for (const pin of map.querySelectorAll(".pin")) {

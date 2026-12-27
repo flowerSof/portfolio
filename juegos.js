@@ -5,6 +5,10 @@
   const bar = $(".arcade-bar");
   const intro = $(".dialog");
   const comment = $("#comment");
+  const covers = new Image();
+  covers.src = "imagenes/juegos.png";
+  drawPixelImage(covers, $(".bouquet-cover canvas"), 224, 0, 2);
+  drawPixelImage(covers, $(".pairs-cover canvas"), 224, 1, 2);
   let tips, current = 0;
   function say(...lines) {
     tips = lines;
@@ -169,6 +173,14 @@
   function repaint() {
     floralArt.paint(flowers,state,message.value,recipient.value);
   }
+  function sizeTable() {
+    const bounds=flowers.parentElement.getBoundingClientRect();
+    if (!bounds.width || !state.paper) return;
+    fitPixelGrid(flowers,bounds,480);
+    repaint();
+  }
+  new ResizeObserver(sizeTable).observe(flowers.parentElement);
+  window.addEventListener("resize",sizeTable);
   function explain(item) {
     const tip=item.meaning ? item.name+" · "+item.meaning+"." : "¡Qué bonito queda! Puedes probar otros colores.";
     say(tip, "Elige un color para la pieza seleccionada.", "Arrastra las flores para acomodar el ramo a tu gusto.");
@@ -399,6 +411,8 @@
   }
   function cardArt(pattern) {
     const c=document.createElement("canvas");
+    c.className="face";
+    c.setAttribute("aria-hidden","true");
     c.width=c.height=16;
     const ctx=c.getContext("2d");
     const ink={"#":"#462138",r:"#f55a58",o:"#b93442",w:"#fffdf1",p:"#ff92a1",y:"#ffad32",b:"#22558f",c:"#3396d0",a:"#78e5e2"};
@@ -407,6 +421,52 @@
     }));
     return c;
   }
+  // Rombos y estrella se trazan por celdas, sin aristas oblicuas suavizadas.
+  function drawBack(canvas) {
+    const ctx=canvas.getContext("2d");
+    const w=canvas.width, h=canvas.height;
+    const cx=Math.floor(w/2), cy=Math.floor(h/2);
+    function block(x,y,color) {
+      ctx.fillStyle=color;
+      ctx.fillRect(x+cx,y+cy,1,1);
+    }
+    for (let row=0;row<h;row++) {
+      for (let col=0;col<w;col++) {
+        const x=col-cx, y=row-cy;
+        const tile=Math.floor((x+y)/6)+Math.floor((x-y)/6);
+        block(x,y,tile%2 ? "#1b477e" : "#28659b");
+      }
+    }
+    const length=Math.floor(Math.min(w,h)*.34);
+    for(let y=-length;y<=length;y++) {
+      for(let x=-length;x<=length;x++) {
+        const d=Math.max(Math.abs(x),Math.abs(y))+3*Math.min(Math.abs(x),Math.abs(y));
+        if(d>length) continue;
+        block(x,y+1,"#372844");
+        block(x,y,d>length-3 ? "#db732c" : x+y>0 ? "#ffb22e" : "#ffdf5d");
+      }
+    }
+    for(const sign of [-1,1]) {
+      for(let i=0;i<length-3;i++) block(0,i*sign,"#fff5a8");
+      for(let i=0;i<length-4;i++) block(i*sign,0,"#fff5a8");
+      const x=sign*Math.floor(w*.3), y=sign*Math.floor(h*.28);
+      for(let i=-2;i<=2;i++) block(x,y+i,"#ffe481");
+      for(let i=-1;i<=1;i++) block(x+i,y,"#fff5a8");
+    }
+  }
+  function sizeCards() {
+    if (!deck.clientWidth) return;
+    for (const card of deck.children) {
+      const bounds=card.getBoundingClientRect();
+      const back=card.lastElementChild;
+      fitPixelGrid(back,bounds,42);
+      drawBack(back);
+      const step=Math.max(1,Math.round(bounds.width*devicePixelRatio/22));
+      card.firstElementChild.style.transform=`translate(-50%, -50%) scale(${step/devicePixelRatio})`;
+    }
+  }
+  new ResizeObserver(sizeCards).observe(deck);
+  window.addEventListener("resize",sizeCards);
   function updateScore() {
     score.textContent="Parejas "+pairs+"/6   ·   Intentos "+attempts;
   }
@@ -428,9 +488,13 @@
       const btn=button("",()=>turn(btn,name));
       btn.className="card";
       btn.setAttribute("aria-label","Carta "+(i+1));
-      btn.append(cardArt(pattern));
+      const back=document.createElement("canvas");
+      back.className="card-back";
+      back.setAttribute("aria-hidden","true");
+      btn.append(cardArt(pattern),back);
       deck.append(btn);
     });
+    sizeCards();
   }
   function turn(btn,name) {
     if (wait || btn.classList.contains("shown")) return;

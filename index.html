@@ -204,12 +204,12 @@
       <h2 class="game-title" tabindex="-1"><svg aria-hidden="true"><use href="#brillo"/></svg>Sala de juegos<svg aria-hidden="true"><use href="#brillo"/></svg></h2>
       <div class="cartridges">
         <a class="cartridge frame" href="#flowerme">
-          <span class="cover bouquet-cover"></span>
+          <span class="cover bouquet-cover"><canvas aria-hidden="true"></canvas></span>
           <div><h3>FlowerMe</h3><p>Crea un ramo y regálalo con una nota.</p></div>
           <span class="play"><svg aria-hidden="true"><use href="#flecha"/></svg>Jugar</span>
         </a>
         <a class="cartridge frame" href="#pares">
-          <span class="cover pairs-cover"></span>
+          <span class="cover pairs-cover"><canvas aria-hidden="true"></canvas></span>
           <div><h3>Pares de la bahía</h3><p>Encuentra las seis parejas del mar.</p></div>
           <span class="play"><svg aria-hidden="true"><use href="#flecha"/></svg>Jugar</span>
         </a>
@@ -226,7 +226,9 @@
       <div class="studio">
         <div class="worktable">
           <div class="wood">
-            <canvas id="bouquet" width="1440" height="1392" tabindex="0" aria-label="Mesa del ramo. Arrastra una pieza o muévela con las flechas."></canvas>
+            <div class="table-view">
+              <canvas id="bouquet" width="480" height="464" tabindex="0" aria-label="Mesa del ramo. Arrastra una pieza o muévela con las flechas."></canvas>
+            </div>
           </div>
           <div class="table-tools">
             <button id="undo" type="button">Deshacer</button>
