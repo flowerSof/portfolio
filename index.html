@@ -125,9 +125,12 @@
 
     <div class="stage">
       <div class="scene">
-        <img class="world" width="1672" height="941" src="imagenes/bahia-chimbote-pixel.png"
-          alt="Bahía de Chimbote en pixel art al atardecer, con un velero a la izquierda, Isla Blanca a la derecha y el arco de El Dorado en la playa."
-          fetchpriority="high">
+        <div class="landscape">
+          <img class="world" width="1672" height="941" src="imagenes/bahia-chimbote-pixel.png"
+            alt="Bahía de Chimbote al atardecer. La ciudad bordea la costa a la izquierda, un velero navega cerca del rompeolas y el sol se pone a la derecha de Isla Blanca."
+            fetchpriority="high">
+          <canvas class="pixel-map" aria-hidden="true"></canvas>
+        </div>
         <nav class="map" aria-label="Destinos del portafolio en la bahía de Chimbote">
           <a class="pin" href="#proyectos"><svg aria-hidden="true">
               <use href="#ico-proyectos" />
