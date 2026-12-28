@@ -26,9 +26,20 @@ const perfiles = [
 // En Viajes, el cuarto campo de cada ficha es la clave del álbum.
 const fotosViajes = {
   "arequipa": [],
-  "cusco": [],
+  "cusco": [
+    {
+      "file": "viajes-787e13ca-525c-438c-8c8b-4f5a56db9601.jpg"
+    }
+  ],
   "ancash": [],
-  "trujillo": [],
+  "trujillo": [
+    {
+      "file": "viajes-10f0fe65-12df-4936-b902-82c0188f1071.jpg"
+    },
+    {
+      "file": "viajes-940ffb06-a73f-4e2c-86ae-3e6ed53a3b96.jpg"
+    }
+  ],
   "madrid": [],
   "valencia": [],
   "toledo": []
@@ -71,12 +82,12 @@ const catalogo = {
   ]],
   "eventos": ["Eventos", "¡Llegamos a la carpa! Aquí puedes abrir un evento y recorrer sus fotos cuando la galería esté lista.", [
     ["Ceremonia de egreso · Promoción 2022", "UNS · 15 de enero de 2027 · Programada", "Representante de la promoción en la coordinación del auditorio y los ensayos.", [], "Apunta la fecha en el calendario. La ceremonia está programada para enero de 2027."],
-    ["Experiencias de internacionalización UNS", "Seminario · 2026", "Exposición sobre la investigación realizada en la Universidad Carlos III de Madrid.", [], "De Madrid a la UNS. Aquí Sofia compartió lo que investigó durante su pasantía."],
+    ["Experiencias de internacionalización UNS", "Seminario · 2026", "Exposición sobre la investigación realizada en la Universidad Carlos III de Madrid.", [{ "file": "eventos-658e94c5-1345-41a3-b109-d6f54a3a9a58.jpg" }], "De Madrid a la UNS. Aquí Sofia compartió lo que investigó durante su pasantía."],
     ["AI Applicator Sprint", "Bootcamp virtual · Octubre de 2026", "Participación en la organización del bootcamp.", [], "¡Un bootcamp desde casa! Sofia ayudó a organizar este encuentro virtual."],
     ["Reapertura del Auditorio EPISI", "UNS · 9 de octubre de 2026", "Organizadora y maestra de ceremonias de la reapertura y el seminario.", [], "¡Se abren las puertas del auditorio! Esta vez, Sofia también estuvo al micrófono."],
     ["Despega Norte 2026", "UNS · 26 de septiembre de 2026", "Organizó el encuentro para conectar a estudiantes universitarios con empresas.", [], "En este encuentro, Sofia ayudó a reunir a estudiantes y empresas."],
-    ["PERUMEC 2026", "Cusco · 1 al 8 de agosto de 2026", "Embajadora de la UNS. Participó en el hackathon con KUNTUR y organizó la sesión informativa oficial del 20 de mayo junto con Sofia Benites Capurro.", [{ "file": "perumec.jpg", "position": "50% 32%", "alt": "Sofia con su credencial ante el cartel de PERUMEC en Cusco." }], "¡Bienvenida a Cusco, delegación de la UNS! Aquí puedes ver una foto de Sofia en PERUMEC."],
-    ["Summit TIC Norte · 4.ª edición", "UPAO · 15 al 18 de julio de 2026", "Asistente al encuentro tecnológico.", [], "Este encuentro tecnológico llevó a Sofia a la cuarta edición de Summit TIC Norte."],
+    ["PERUMEC 2026", "Cusco · 1 al 8 de agosto de 2026", "Embajadora de la UNS. Participó en el hackathon con KUNTUR y organizó la sesión informativa oficial del 20 de mayo junto con Sofia Benites Capurro.", [{ "file": "eventos-35e27683-d748-43dd-a958-f0f9d8dc2f53.jpg" }, { "file": "eventos-372e45f2-380e-44dd-80b6-fbaeb1249498.jpg" }, { "file": "eventos-5f49cd56-6cb9-4625-81c9-e9437ebed3a5.jpg" }], "¡Bienvenida a Cusco, delegación de la UNS! Aquí puedes ver una foto de Sofia en PERUMEC."],
+    ["Summit TIC Norte · 4.ª edición", "UPAO · 15 al 18 de julio de 2026", "Asistente al encuentro tecnológico.", [{ "file": "eventos-3ec23129-2a6e-4b31-9278-450a677ae401.jpg" }, { "file": "eventos-9a63844d-2979-4e76-bd23-f4698f3a8afb.jpg" }, { "file": "eventos-c68c12f4-4c11-48e8-b9a9-5e12ebb8b147.jpg" }], "Este encuentro tecnológico llevó a Sofia a la cuarta edición de Summit TIC Norte."],
     ["Innovation Challenge 2026", "Arequipa · Junio de 2026", "Participó con Conduce+ en el reto de la Asociación Automotriz del Perú.", [], "¡Parada en Arequipa! Aquí el equipo presentó su propuesta para conducir con seguridad."],
     ["Semana de Ingeniería", "UNS · 11 de junio de 2026", "Asistencia a la jornada en la que se enmarca el reconocimiento académico.", [], "En esta jornada se reconoció el rendimiento de Sofia. Encontrarás la foto en Logros."],
     ["CADE Universitario 2026", "Lima · 5 al 8 de mayo de 2026", "Facilitadora en el encuentro de liderazgo estudiantil.", [], "En esta edición de CADE Universitario, Sofia participó como facilitadora."],
@@ -91,7 +102,7 @@ const catalogo = {
   "voluntariado": ["Voluntariados", "En este rincón de la playa encontrarás las iniciativas de mentoría, voluntariado y representación de Sofia.", [
     ["Talento Guía", "PRONABEC · Mentoría", "Acompañamiento y mentoría a becarios.", [], "A veces hace falta una guía. En esta iniciativa, Sofia acompañó a otros becarios."],
     ["Voluntariado EsSalud", "Acompañamiento socioemocional", "Participación en actividades de apoyo socioemocional.", [], "En EsSalud, Sofia participó en actividades de acompañamiento socioemocional."],
-    ["Defensoría Universitaria", "UNS · Comunidad estudiantil", "Charlas sobre derechos y deberes estudiantiles.", [], "¿Conoces tus derechos y deberes como estudiante? Ese fue el tema de estas charlas."],
+    ["Defensoría Universitaria", "UNS · Comunidad estudiantil", "Charlas sobre derechos y deberes estudiantiles.", [{ "file": "voluntariado-450b2757-47c6-4ea2-b305-be122a391530.jpg" }, { "file": "voluntariado-bd428200-2a95-4baf-91c1-2c43535e8ba1.jpg" }], "¿Conoces tus derechos y deberes como estudiante? Ese fue el tema de estas charlas."],
     ["Delegación INVCUBA UNS", "Difusión de emprendimiento", "Difusión de programas de emprendimiento para la comunidad universitaria.", [], "Por aquí se difundieron oportunidades para emprender en la universidad."],
     ["Squad QUANTUM", "Laboral Hero · Comunidad", "Lideró iniciativas y talleres sobre IA, análisis de datos y metodologías ágiles.", [], "IA, datos y metodologías ágiles. ¡Hay varios temas por descubrir en estos talleres!"],
     ["Representación estudiantil", "Consejo de Facultad de Ingeniería · UNS", "Representa a más de 300 estudiantes desde enero de 2026.", [], "Más de 300 estudiantes tienen voz a través de esta representación en el Consejo de Facultad."],
