@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="editor-session" content="{{SESSION}}">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Editor de portafolio · Sofia Flores</title>
+  <link rel="icon" href="/imagenes/flor.svg">
+  <link rel="stylesheet" href="/estilos.css">
+  <link rel="stylesheet" href="/_editor/panel.css">
+  <script defer src="/_editor/panel.js"></script>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="wrap">
+      <div class="signature"><img src="/imagenes/flor.svg" alt=""><div>Sofia Flores<small>Editor local</small></div></div>
+      <nav>
+        <a href="/index.html" target="_blank" rel="noopener">Ver portafolio ↗</a>
+        <button class="action" id="publish"><svg viewBox="0 0 16 16" aria-hidden="true">
+          <path fill="currentColor" d="M7 0h2v2h2v2h2v2h-3V5H9v6H7V5H6v1H3V4h2V2h2zM1 10h2v3h10v-3h2v5H1z"/>
+        </svg>Publicar en GitHub</button>
+      </nav>
+    </div>
+  </header>
+  <p id="loading">Abriendo el catálogo… Para iniciar el editor en tu equipo, abre «Editar portafolio.cmd».</p>
+  <main class="workspace wrap" hidden>
+    <aside class="library">
+      <h2>Secciones</h2>
+      <div id="sections"></div>
+      <div class="inventory"><h2 id="list-title">Fichas</h2><button id="new" type="button">+ Nueva</button></div>
+      <input id="filter" type="search" aria-label="Buscar en esta sección" placeholder="Buscar ficha…" autocomplete="off">
+      <div id="entries"></div>
+    </aside>
+    <form class="frame" id="edit">
+      <fieldset id="fields">
+        <div class="heading"><h1 id="heading">Nueva ficha</h1><span id="section-name"></span></div>
+        <div class="tabs" role="group" aria-label="Campos de la ficha">
+          <button type="button" data-tab="content" aria-pressed="true">Contenido</button>
+          <button type="button" data-tab="custom">Campos <span id="custom-count">0</span></button>
+          <button type="button" data-tab="photos">Fotos <span id="photo-count">0</span></button>
+          <button type="button" data-tab="links">Enlaces <span id="link-count">0</span></button>
+        </div>
+        <section class="tab" id="content">
+          <label for="title">Título <em>*</em></label>
+          <input id="title" maxlength="180" required placeholder="Nombre del proyecto">
+          <label for="subtitle">Subtítulo</label>
+          <input id="subtitle" maxlength="300" placeholder="Rol, organización o fecha">
+          <label for="description">Descripción <em>*</em></label>
+          <textarea id="description" rows="5" maxlength="12000" required placeholder="Cuenta qué hiciste, con quién y qué resultado obtuviste."></textarea>
+          <label for="comment">Diálogo de Capuchino</label>
+          <textarea id="comment" rows="3" maxlength="500" placeholder="Escribe lo que dirá Capuchino al abrir la ficha."></textarea>
+        </section>
+        <section class="tab" id="custom" hidden>
+          <button id="add-custom" class="add" type="button">+ Añadir campo</button>
+          <p class="hint">Elige qué datos mostrar debajo del subtítulo. Puedes añadir fecha, lugar, tecnologías, equipo o cualquier otro detalle.</p>
+          <div id="custom-rows"></div>
+        </section>
+        <section class="tab" id="photos" hidden>
+          <button id="add-photo" class="add" type="button">+ Añadir fotos</button>
+          <input type="file" id="picker" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden>
+          <p class="hint" id="photo-hint"></p>
+          <div id="photo-rows"></div>
+        </section>
+        <section class="tab" id="links" hidden>
+          <button id="add-link" class="add" type="button">+ Añadir enlace</button>
+          <p class="hint">Añade el repositorio, una demostración, tu certificado o una página relacionada.</p>
+          <div id="link-rows"></div>
+        </section>
+        <div class="save-row">
+          <span id="status" role="status"></span>
+          <button class="action" id="save" type="submit">Guardar ficha</button>
+        </div>
+      </fieldset>
+    </form>
+    <aside class="preview">
+      <div class="preview-head"><h2>Vista previa</h2><a id="view-entry" target="_blank" rel="noopener" hidden>Abrir ficha ↗</a></div>
+      <article class="frame">
+        <div class="photo-stage">
+          <img id="preview-photo" alt="" hidden>
+          <div id="empty-preview"><svg aria-hidden="true"><use href="#ico-proyectos"/></svg><span>Sin fotos</span></div>
+          <button type="button" id="prev" aria-label="Foto anterior" hidden>‹</button>
+          <button type="button" id="next-photo" aria-label="Foto siguiente" hidden>›</button>
+          <span id="number" hidden></span>
+        </div>
+        <div class="preview-text">
+          <h3 id="live-title"></h3>
+          <p id="live-meta"></p>
+          <dl id="live-fields" class="entry-fields"></dl>
+          <p id="live-description"></p>
+          <div id="live-links"></div>
+        </div>
+      </article>
+      <div class="frame bubble">
+        <strong>Capuchino</strong>
+        <p id="live-comment"></p>
+        <img src="/imagenes/gato-pixel.png" alt="">
+      </div>
+    </aside>
+  </main>
+  <dialog id="review" class="frame" aria-labelledby="review-title">
+    <div class="heading"><h2 id="review-title">Publicar en GitHub</h2><button id="close-review" aria-label="Cerrar">×</button></div>
+    <p class="repo">flowerSof/portfolio · main</p>
+    <div id="review-files"></div>
+    <div id="commit-info" hidden>
+      <label for="commit-title">Título del commit</label>
+      <input id="commit-title" maxlength="140" value="Actualizar fichas del portafolio">
+    </div>
+    <p id="review-status" role="status"></p>
+    <button id="confirm" class="action" hidden>Confirmar y subir</button>
+  </dialog>
+</body>
+</html>

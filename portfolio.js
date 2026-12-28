@@ -93,9 +93,11 @@ gameSound.onclick = sound.onclick = () => {
 function dialogue(lines) {
   let current = 0;
   $("#speech").textContent = lines[0];
+  $("#speech").scrollTop = 0;
   next.onclick = () => {
     current = (current + 1) % lines.length;
     $("#speech").textContent = lines[current];
+    $("#speech").scrollTop = 0;
     chime([784]);
   };
 }
@@ -125,8 +127,9 @@ function showList(key) {
     rows.replaceChildren();
     for (const destination of destinations) {
       const [title, , records] = catalogo[destination];
-      records.forEach(([name, meta, description], index) => {
-        const searchable = normalize([title, name, meta, description].join(" "));
+      records.forEach(([name, meta, description, , , links = [], fields = []], index) => {
+        const related = destination === "sobre-mi" && index === 0 ? perfiles : links;
+        const searchable = normalize([title, name, meta, description, ...fields.flat(), ...related.map(link => link[0])].join(" "));
         if (!terms.every(term => searchable.includes(term))) return;
 
         const row = document.createElement("li");
@@ -350,7 +353,7 @@ function showGallery(key, number, media, title, position) {
 
 function showEntry(key, number, position) {
   const [title, , records] = catalogo[key];
-  const [name, meta, description, photos, line] = records[number - 1];
+  const [name, meta, description, photos, line, links = [], fields = []] = records[number - 1];
   content.replaceChildren($("#entry-template").content.cloneNode(true));
   if (pendingList) history.replaceState({ from: pendingList }, "");
   const from = history.state?.from;
@@ -368,15 +371,20 @@ function showEntry(key, number, position) {
   document.title = name + " · Sofia Flores";
   $(".entry h3").textContent = name;
   $(".meta").textContent = meta;
+  if (fields.length) {
+    const list = document.createElement("dl");
+    list.className = "entry-fields";
+    for (const [label, value] of fields) list.append(textElement("dt", label), textElement("dd", value));
+    $(".meta").after(list);
+  }
   $(".description").textContent = description;
-  if (key === "sobre-mi" && number === 1) {
-    for (const [label, url] of perfiles) {
-      const link = textElement("a", label + " ↗");
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      $(".profile-links").append(link);
-    }
+  for (const [label, url] of key === "sobre-mi" && number === 1 ? perfiles : links) {
+    if (!/^https?:\/\//i.test(url)) continue;
+    const link = textElement("a", label + " ↗");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    $(".profile-links").append(link);
   }
   dialogue([line || name, photos?.length ? guia.ampliar : guia.galeria]);
   showGallery(key, number, photos, name, position);

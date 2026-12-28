@@ -1,10 +1,28 @@
 # Portafolio de Sofia Sharon Flores García
 
-Abre [index.html](index.html) con doble clic. El mapa de la bahía de Chimbote, los diálogos del gatito, el buscador y las galerías funcionan desde el disco con JavaScript activado. No se necesitan instalaciones, servidor, compilación, claves ni conexión a internet. Solo los enlaces a LinkedIn y GitHub llevan a otros sitios.
+Abre [index.html](index.html) con doble clic. El mapa de la bahía de Chimbote, los diálogos del gatito, el buscador y las galerías funcionan desde el disco con JavaScript activado. Puedes recorrer el portafolio sin conexión. Los enlaces externos de las fichas requieren internet.
+
+## Editar el portafolio
+
+En Windows, haz doble clic en **Editar portafolio.cmd** dentro de la carpeta del repositorio. Necesitas Node.js 24 o posterior y, para publicar, Git. El editor abre el navegador y solo escucha en `127.0.0.1`. Mantén abierta la ventana de comandos mientras editas. Para iniciar el editor desde la terminal también puedes ejecutar `node _editor/servidor.mjs` y abrir la dirección que aparece.
+
+1. Elige una de las seis secciones. Pulsa **+ Nueva** o busca una ficha existente para editarla.
+2. En **Contenido**, completa el título y la descripción. Puedes añadir un subtítulo y el mensaje de Capuchino. En **Campos** escribe los detalles que quieras mostrar, como fecha, lugar, tecnologías o equipo.
+3. En **Fotos**, añade imágenes JPG, PNG, WebP o AVIF de hasta 12 MB cada una. Puedes cambiar su orden, describirlas y ajustar el encuadre de la miniatura. Quitar una foto conserva su archivo. Viajes admite hasta cinco fotos por destino.
+4. En **Enlaces**, añade el texto y la dirección completa de cada enlace. La primera ficha de **Sobre mí** también permite editar los perfiles. Revisa la vista previa mientras escribes.
+5. Pulsa **Guardar ficha** o **Guardar cambios** y luego **Abrir ficha** para comprobarla en el portafolio. El editor escribe en `catalogo-pixel.js` y copia las fotos nuevas en `imagenes/`. Las fichas se agregan al final para mantener los enlaces existentes. Si ya tenías abierto el sitio, recárgalo.
+
+### Subir los cambios a GitHub
+
+Al guardar, los cambios quedan en la copia local y aparecen en GitHub Desktop. Puedes guardar varias fichas antes de publicar.
+
+1. Pulsa **Publicar en GitHub**. Revisa los archivos y los commits locales pendientes que se enviarán a la rama `main` de `flowerSof/portfolio`. El catálogo se publica completo, incluidas otras fichas guardadas. Si es la primera publicación, incluye los cambios de visualización del sitio para que aparezcan los campos personalizados y enlaces. También puedes incluir el editor y sus instrucciones para conservarlos en GitHub.
+2. Ajusta el título del commit y pulsa **Confirmar y subir**. Git usa la sesión configurada en el equipo. Si el envío falla después del commit, abre la revisión de nuevo para reintentarlo. Si hay cambios remotos, sincroniza primero la rama con GitHub Desktop.
+3. Para terminar, cierra la ventana de comandos o pulsa Ctrl+C. El editor permanece separado del sitio público. Para probarlo en copias temporales del catálogo y repositorios locales, ejecuta `node --test _editor/pruebas.mjs`.
 
 ## Recorrer el mapa
 
-Elige un punto del mapa. En pantallas estrechas también puedes tocar su nombre debajo del paisaje. La lupa de la cabecera busca en las 63 fichas y el campo de cada destino filtra solo su lista. El buscador admite varias palabras y omite tildes y mayúsculas.
+Elige un punto del mapa. En pantallas estrechas también puedes tocar su nombre debajo del paisaje. La lupa de la cabecera busca en todas las fichas y el campo de cada destino filtra solo su lista. El buscador admite varias palabras y omite tildes y mayúsculas. La tabla muestra la distribución inicial.
 
 | Destino | Punto del mapa | Fichas | Fragmento |
 | --- | --- | ---: | --- |
@@ -57,16 +75,16 @@ Hay cinco espacios por destino en [Arequipa](index.html#viajes/1), [Cusco](index
 
 También puedes copiar tus imágenes en `imagenes/` y editar directamente el bloque `fotosViajes`. Por ejemplo, sustituye la línea de Cusco por `"cusco": ["cusco-1.jpg", "cusco-2.jpg"],`. Mantén el formato JSON del bloque, con comillas dobles y sin coma después del último elemento. Para quitar una foto, retira su referencia del álbum. Esto conserva el archivo en el disco.
 
-## Agregar fotos a las demás fichas
+## Editar fotos a mano sin el editor
 
 1. Copia la foto en [imagenes/](imagenes/). Usa un nombre sencillo como `kuntur-equipo.jpg`. Respeta exactamente las mayúsculas y la extensión del archivo.
-2. Abre [catalogo-pixel.js](catalogo-pixel.js) en un editor de texto y busca el título de la ficha. Los cinco campos de cada ficha son el título, el subtítulo, la descripción, la lista de fotos y el diálogo del gatito.
+2. Abre [catalogo-pixel.js](catalogo-pixel.js) en un editor de texto y busca el título de la ficha. Mantén el formato JSON de los bloques de datos. Los cinco primeros campos de cada ficha son el título, el subtítulo, la descripción, la lista de fotos y el diálogo del gatito. Las dos listas opcionales siguientes corresponden a enlaces y campos personalizados.
 3. Si todavía no tiene fotos, sustituye **solo el cuarto campo** `[]` por una lista como la siguiente. Los nombres del ejemplo se refieren a archivos que debes agregar.
 
-   ```js
+   ```json
    [
-     { file: "kuntur-equipo.jpg", alt: "Equipo de KUNTUR en el hackathon de Cusco" },
-     { file: "kuntur-panel.png", alt: "Panel de monitoreo de electrobombas de KUNTUR" }
+     { "file": "kuntur-equipo.jpg", "alt": "Equipo de KUNTUR en el hackathon de Cusco" },
+     { "file": "kuntur-panel.png", "alt": "Panel de monitoreo de electrobombas de KUNTUR" }
    ]
    ```
 

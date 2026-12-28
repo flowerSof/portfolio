@@ -1,6 +1,7 @@
 // Edita aquí los diálogos, los enlaces y el contenido de las seis secciones.
 // Cada sección contiene [nombre, diálogo del destino, lista de fichas].
-// Cada ficha contiene [título, subtítulo, descripción, fotos, diálogo del gatito].
+// Cada ficha contiene [título, subtítulo, descripción, fotos, diálogo del gatito, enlaces, campos].
+// Las dos últimas listas son opcionales. Usan pares [nombre, dirección web] y [nombre, valor].
 // En fotos, usa [] o una lista de { file: "archivo.jpg", alt: "Texto alternativo" }.
 // Los archivos se guardan en imagenes/. El orden de las fichas determina sus enlaces.
 
@@ -22,7 +23,7 @@ const perfiles = [
 ];
 
 // Álbumes de Viajes. La herramienta local actualiza solo el álbum elegido.
-// Usa comillas dobles y conserva los nombres de las siete claves.
+// En Viajes, el cuarto campo de cada ficha es la clave del álbum.
 const fotosViajes = {
   "arequipa": [],
   "cusco": [],
@@ -34,7 +35,7 @@ const fotosViajes = {
 };
 
 const catalogo = {
-  proyectos: ["Proyectos", "¡Llegamos al taller! Elige una ficha para conocer qué problema resolvió Sofia y ver su galería.", [
+  "proyectos": ["Proyectos", "¡Llegamos al taller! Elige una ficha para conocer qué problema resolvió Sofia y ver su galería.", [
     ["Manguito", "Diseño de producto · En exploración", "Propuesta de app y widgets con alertas de calor y riego para agricultores de mango. Usa como referencia datos de la estación SEDIR.", [], "¿Cuándo regar los mangos? Manguito explora cómo avisar a tiempo si hace mucho calor."],
     ["ITAM Platform", "Desarrollo full-stack · Corte Superior de Justicia del Santa", "Prueba de concepto cliente-servidor para inventario y gestión de activos TI y monitoreo SNMP de impresoras, con FastAPI, React y PostgreSQL. Versión 1.1.0 en febrero de 2026.", [], "¡Hasta las impresoras tienen algo que contar! Aquí puedes ver cómo Sofia monitoreó los equipos."],
     ["KUNTUR", "Mantenimiento predictivo · 2026", "Plataforma para mantenimiento predictivo y diagnóstico de causa raíz de electrobombas industriales. Obtuvo el tercer lugar en el Hackathon PERUMEC.", [], "¿Qué le pasa a una electrobomba antes de fallar? Eso investiga el equipo de KUNTUR."],
@@ -60,7 +61,7 @@ const catalogo = {
     ["Investigación en la UC3M", "GIAA · Colmenarejo · Octubre–noviembre de 2026", "Estancia de 30 días con el Dr. José Manuel Molina López. Analizó 11 234 mediciones, comparó 65 configuraciones y evaluó seis modelos con datos externos. Entregó un protocolo, un atlas cromático y dos propuestas de paleta.", [{ "file": "madrid-uc3m.jpg", "alt": "Sofia frente a la entrada del campus de Colmenarejo de la Universidad Carlos III de Madrid." }], "¡Llegamos a Colmenarejo! Mira la entrada al campus donde Sofia investigó durante 30 días."],
     ["Representación de Emprende UNS", "Universidad Carlos III de Madrid", "Representó a Emprende UNS ante la Dirección de Emprendimiento de la UC3M.", [], "¿Qué conecta a la UNS y a la UC3M? En este caso, el emprendimiento universitario."]
   ]],
-  logros: ["Logros", "Este mirador reúne premios y reconocimientos. Cada ficha tiene su espacio para fotos, diplomas o constancias.", [
+  "logros": ["Logros", "Este mirador reúne premios y reconocimientos. Cada ficha tiene su espacio para fotos, diplomas o constancias.", [
     ["Primer puesto en Ingeniería de Sistemas", "Reconocimiento académico · UNS · Junio de 2026", "Primer lugar en rendimiento académico de la promoción, reconocido durante la Semana de Ingeniería.", [{ "file": "primer-puesto.jpg", "position": "50% 63%", "alt": "Entrega del reconocimiento en el auditorio de la UNS durante la Semana de Ingeniería de 2026." }], "¡Primer puesto de la promoción! En la foto puedes ver el reconocimiento durante la Semana de Ingeniería."],
     ["3.er lugar · Hackathon PERUMEC", "KUNTUR · Cusco · Agosto de 2026", "Reconocimiento obtenido en equipo con Cristina Solangel Tarazona Silva y Jhoser Simeon Acero.", [], "¡Tercer lugar en Cusco! El proyecto KUNTUR también te espera en el taller."],
     ["2.º lugar · ISC 2024", "SIGNIFY", "Segundo lugar con el proyecto de reconocimiento de lengua de señas mediante visión por computador.", [], "¡Segundo lugar para SIGNIFY! Puedes conocer el proyecto en el taller del mapa."],
@@ -68,7 +69,7 @@ const catalogo = {
     ["Ganadora de Incuba UNS", "Emprendimiento · 2025", "Reconocimiento de Incuba UNS. Se puede añadir aquí el proyecto y la constancia.", [], "¡Un logro en Incuba UNS! Quedan por añadir los detalles del proyecto y su constancia."],
     ["Subvención de movilidad académica", "UNS · 2026", "Subvención de S/ 17 000 para realizar la pasantía de investigación de 30 días en la UC3M.", [], "Esta subvención ayudó a Sofia a investigar en Madrid. ¡Visita Proyectos para conocer su investigación en la UC3M!"]
   ]],
-  eventos: ["Eventos", "¡Llegamos a la carpa! Aquí puedes abrir un evento y recorrer sus fotos cuando la galería esté lista.", [
+  "eventos": ["Eventos", "¡Llegamos a la carpa! Aquí puedes abrir un evento y recorrer sus fotos cuando la galería esté lista.", [
     ["Ceremonia de egreso · Promoción 2022", "UNS · 15 de enero de 2027 · Programada", "Representante de la promoción en la coordinación del auditorio y los ensayos.", [], "Apunta la fecha en el calendario. La ceremonia está programada para enero de 2027."],
     ["Experiencias de internacionalización UNS", "Seminario · 2026", "Exposición sobre la investigación realizada en la Universidad Carlos III de Madrid.", [], "De Madrid a la UNS. Aquí Sofia compartió lo que investigó durante su pasantía."],
     ["AI Applicator Sprint", "Bootcamp virtual · Octubre de 2026", "Participación en la organización del bootcamp.", [], "¡Un bootcamp desde casa! Sofia ayudó a organizar este encuentro virtual."],
@@ -87,7 +88,7 @@ const catalogo = {
     ["CADE Universitario 2025", "Liderazgo estudiantil", "Delegada seleccionada. Codiseñó una propuesta de automatización electoral por WhatsApp.", [], "Sofia fue delegada en esta edición de CADE y ayudó a diseñar una propuesta electoral."],
     ["Talleres GDG y meetups", "Comunidad tecnológica · Chimbote", "Asistencia a talleres de Google Developer Groups y encuentros de tecnología.", [], "También hay encuentros de tecnología en Chimbote. ¡Vamos a conocerlos!"]
   ]],
-  voluntariado: ["Voluntariados", "En este rincón de la playa encontrarás las iniciativas de mentoría, voluntariado y representación de Sofia.", [
+  "voluntariado": ["Voluntariados", "En este rincón de la playa encontrarás las iniciativas de mentoría, voluntariado y representación de Sofia.", [
     ["Talento Guía", "PRONABEC · Mentoría", "Acompañamiento y mentoría a becarios.", [], "A veces hace falta una guía. En esta iniciativa, Sofia acompañó a otros becarios."],
     ["Voluntariado EsSalud", "Acompañamiento socioemocional", "Participación en actividades de apoyo socioemocional.", [], "En EsSalud, Sofia participó en actividades de acompañamiento socioemocional."],
     ["Defensoría Universitaria", "UNS · Comunidad estudiantil", "Charlas sobre derechos y deberes estudiantiles.", [], "¿Conoces tus derechos y deberes como estudiante? Ese fue el tema de estas charlas."],
@@ -96,17 +97,19 @@ const catalogo = {
     ["Representación estudiantil", "Consejo de Facultad de Ingeniería · UNS", "Representa a más de 300 estudiantes desde enero de 2026.", [], "Más de 300 estudiantes tienen voz a través de esta representación en el Consejo de Facultad."],
     ["Iniciativa ASME UNS", "Liderazgo estudiantil", "Impulsó la sección estudiantil como Chair y preparó estatuto, padrón, expediente y plan. Reconocimiento interno pendiente.", [], "La iniciativa ya tiene un plan. El reconocimiento interno todavía está pendiente."]
   ]],
-  viajes: ["Viajes", "¡Sube al velero! Elige un destino para recorrer los álbumes de Perú y España.", [
-    ["Arequipa", "Perú · Junio de 2026", "En Arequipa, Sofia presentó Conduce+ con su equipo en la final del Innovation Challenge.", fotosViajes.arequipa, "¡Llegamos a Arequipa! Aquí se disputó la final del reto de conducción segura."],
-    ["Cusco", "Perú · Agosto de 2026", "Viaje a Cusco para participar en PERUMEC como embajadora de la UNS y competir en el hackathon con KUNTUR.", fotosViajes.cusco, "¡Estamos en Cusco! En Eventos también puedes ver la foto de PERUMEC."],
-    ["Áncash", "Perú", "Áncash es la región de la bahía de Chimbote, que inspiró el paisaje de este mapa.", fotosViajes.ancash, "¡Volvimos a Áncash! Desde la playa del mapa podemos ver Isla Blanca."],
-    ["Trujillo", "Perú · Abril de 2026", "Visita a Trujillo para asistir a la segunda edición de Despega Norte en la Cámara de Comercio de La Libertad.", fotosViajes.trujillo, "¡Parada en Trujillo! Aquí Sofia asistió a Despega Norte."],
-    ["Madrid", "España · Octubre–noviembre de 2026", "Recuerdos de la estancia en Madrid y del campus de Colmenarejo de la Universidad Carlos III de Madrid.", fotosViajes.madrid, "¡Llegamos a Madrid! En Proyectos encontrarás la investigación de Sofia en la UC3M."],
-    ["Valencia", "España · 1 de noviembre de 2026", "Visita a Valencia el 1 de noviembre, durante la estancia de Sofia en España.", fotosViajes.valencia, "¡Siguiente parada, Valencia! Aquí empieza la bitácora de noviembre."],
-    ["Toledo", "España · 23 de octubre de 2026", "Visita a Toledo el 23 de octubre, antes del viaje a Valencia.", fotosViajes.toledo, "¡Bienvenidos a Toledo! Esta fue la parada de octubre en la ruta por España."]
+  "viajes": ["Viajes", "¡Sube al velero! Elige un destino para recorrer los álbumes de Perú y España.", [
+    ["Arequipa", "Perú · Junio de 2026", "En Arequipa, Sofia presentó Conduce+ con su equipo en la final del Innovation Challenge.", "arequipa", "¡Llegamos a Arequipa! Aquí se disputó la final del reto de conducción segura."],
+    ["Cusco", "Perú · Agosto de 2026", "Viaje a Cusco para participar en PERUMEC como embajadora de la UNS y competir en el hackathon con KUNTUR.", "cusco", "¡Estamos en Cusco! En Eventos también puedes ver la foto de PERUMEC."],
+    ["Áncash", "Perú", "Áncash es la región de la bahía de Chimbote, que inspiró el paisaje de este mapa.", "ancash", "¡Volvimos a Áncash! Desde la playa del mapa podemos ver Isla Blanca."],
+    ["Trujillo", "Perú · Abril de 2026", "Visita a Trujillo para asistir a la segunda edición de Despega Norte en la Cámara de Comercio de La Libertad.", "trujillo", "¡Parada en Trujillo! Aquí Sofia asistió a Despega Norte."],
+    ["Madrid", "España · Octubre–noviembre de 2026", "Recuerdos de la estancia en Madrid y del campus de Colmenarejo de la Universidad Carlos III de Madrid.", "madrid", "¡Llegamos a Madrid! En Proyectos encontrarás la investigación de Sofia en la UC3M."],
+    ["Valencia", "España · 1 de noviembre de 2026", "Visita a Valencia el 1 de noviembre, durante la estancia de Sofia en España.", "valencia", "¡Siguiente parada, Valencia! Aquí empieza la bitácora de noviembre."],
+    ["Toledo", "España · 23 de octubre de 2026", "Visita a Toledo el 23 de octubre, antes del viaje a Valencia.", "toledo", "¡Bienvenidos a Toledo! Esta fue la parada de octubre en la ruta por España."]
   ]],
   "sobre-mi": ["Sobre mí", "¡Te esperaba en el arco de El Dorado! Aquí puedes conocer a Sofia y a Soldado.", [
     ["Sofia Sharon Flores García", "Product Owner · UX/UI · Full-stack", "Formación en Ingeniería de Sistemas e Informática en la UNS. Me gusta unir diseño, código e investigación y explorar formas de hacer más inclusiva la tecnología.", [], "¡Te presento a Sofia! Aquí encontrarás también sus perfiles de LinkedIn y GitHub."],
-    ["Soldado", "Un rincón personal", "Aquí irán las fotos y recuerdos de Soldado.", [{ "file": "soldado-principal.jpg", "position": "50% 42%", "alt": "Primer plano de Soldado, un perrito de pelo claro y rizado." }], "¡Este es Soldado! Acércate a la foto para conocerlo mejor."]
+    ["Soldado", "Un rincón personal", "Aquí irán las fotos y recuerdos de Soldado.", [{ "file": "soldado-principal.jpg", "position": "50% 42%", "alt": "Primer plano de Soldado, un perrito de pelo claro y rizado." }, { "file": "sobre-mi-df6c8f8b-0ced-4d63-b09c-e4dfec55d336.jpg" }], "¡Este es Soldado! Acércate a la foto para conocerlo mejor."]
   ]]
 };
+
+for (const ficha of catalogo.viajes[2]) ficha[3] = fotosViajes[ficha[3]];
