@@ -40,7 +40,11 @@ const fotosViajes = {
       "file": "viajes-940ffb06-a73f-4e2c-86ae-3e6ed53a3b96.jpg"
     }
   ],
-  "madrid": [],
+  "madrid": [
+    {
+      "file": "viajes-d4c350f9-9a9e-4950-8465-6da3157f3473.jpg"
+    }
+  ],
   "valencia": [],
   "toledo": []
 };
